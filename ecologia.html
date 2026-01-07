@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ecologia</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: serif;
+      background: linear-gradient(to right, #e27fb1, #af3471);
+    }
+
+    /* Barra superior */
+    .barra {
+      height: 120px;
+      background: linear-gradient(rgb(216, 98, 163), rgb(138, 7, 72));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+      color: white;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    }
+
+    /* Logo y título */
+    .logo-titulo {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .logo-titulo img {
+      height: 80px;
+      width: auto;
+    }
+
+    .logo-titulo h1 {
+      margin: 0;
+      font-size: 36px;
+    }
+
+    /* Recuadro del reloj */
+    .reloj-caja {
+      margin-top: 6px;
+      padding: 6px 14px;
+      background: linear-gradient(#ec74ba, #b41d7a);
+      border-radius: 10px;
+      box-shadow: 2px 2px 8px rgba(0,0,0,0.4);
+      font-size: 16px;
+      font-weight: bold;
+      color: white;
+      width: fit-content;
+    }
+
+    /* Botón inicio */
+    .boton-inicio {
+      text-decoration: none;
+      padding: 10px 18px;
+      background: linear-gradient(#ff93d2, #c0258c);
+      color: white;
+      font-size: 16px;
+      border-radius: 8px;
+      box-shadow: 2px 2px 6px rgba(0,0,0,0.3);
+      transition: 0.3s;
+    }
+
+    .boton-inicio:hover {
+      transform: scale(1.05);
+      background: linear-gradient(#eb72c2, #9c205e);
+    }
+
+    /* Contenedor texto + botones */
+    .menu-contenedor {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .menu-texto {
+      font-size: 25px;
+    }
+
+    /* Botones en barra */
+    .menu {
+      display: flex;
+      gap: 15px;
+    }
+
+    .menu a {
+      text-decoration: none;
+      padding: 10px 18px;
+      background: linear-gradient(hsl(315, 100%, 84%), #a0256d);
+      color: white;
+      font-size: 16px;
+      border-radius: 8px;
+      box-shadow: 2px 2px 6px rgba(0,0,0,0.3);
+      transition: 0.3s;
+    }
+
+    .menu a:hover {
+      transform: scale(1.05);
+      background: linear-gradient(#ff9fda, #972052);
+    }
+
+    /* Contenido */
+    .contenido {
+      padding: 40px;
+      color: rgb(0, 0, 0);
+     
+    }
+
+    .marco-rectangular {
+  margin-top: 30px;          /* Espacio arriba del marco */
+  padding: 20px;             /* Espacio dentro del marco */
+  border: 3px solid white;   /* Color y grosor del borde */
+  border-radius: 10px;       /* Bordes redondeados opcional */
+  width: 80%;                /* Ancho largo del marco */
+  max-width: 1200px;         /* Limita que no sea demasiado ancho en pantallas grandes */
+  margin-left: auto;
+  margin-right: auto;        /* Centra el marco */
+  background: rgb(255, 210, 236); /* Fondo semi-transparente opcional */
+       /* Centrar el texto dentro del marco */
+}
+
+.contenido-flex {
+  display: flex;
+  align-items: flex-start; /* Alinea arriba */
+  gap: 20px;               /* Espacio entre lista e imagen */
+}
+
+.contenido-flex ul {
+  flex: 1;                 /* La lista ocupa el espacio */
+}
+
+.imagen-lado {
+  width: 350px;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+}
+
+  </style>
+</head>
+
+<body>
+
+  <!-- Barra superior -->
+  <div class="barra">
+    <div class="logo-titulo">
+      <img src="logo.png" alt="Logo CECYTEM">
+
+      <div>
+        <h1>CECYTEM</h1>
+        <div class="reloj-caja" id="reloj"></div>
+      </div>
+
+      <a href="index.html" class="boton-inicio">Inicio</a>
+    </div>
+
+    <div class="menu-contenedor">
+      <div class="menu-texto">
+        Algunas de las materias que manejan en tercer trimestre 
+      </div>
+      <div class="menu">
+        <a href="metodologia.html">Metodología</a>
+        <a href="lengua.html">Lengua</a>
+        <a href="ecologia.html">Ecología</a>
+        <a href="orientacion.html">Orientación</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contenido -->
+  <div class="contenido">
+   <center>
+  <h1 id="inicio" style="color: #ffffff;">Elige un parcial</h1>
+</center>
+<div style="text-align: center; margin-top: 20px;">
+  <a href="#parcial1" class="boton-inicio">Parcial 1</a>
+  <a href="#parcial2" class="boton-inicio">Parcial 2</a>
+  <a href="#parcial3" class="boton-inicio">Parcial 3</a>
+</div>
+
+ 
+
+  <!-- Marco rectangular -->
+  <div class="marco-rectangular" id="parcial1">
+  <h1>Parcial 1</h1>
+
+    <h2>Celula vegetal y sus partes</h2>
+ <p>La célula vegetal es la unidad básica que forma todos los organismos del reino vegetal y es fundamental para la vida de las plantas.
+       Se caracteriza por tener estructuras especializadas que le permiten realizar funciones esenciales como producir alimento mediante la 
+       fotosíntesis, almacenar agua y nutrientes, y mantener su forma y estabilidad. Las células vegetales trabajan de manera organizada para 
+       formar tejidos, que luego se combinan para crear órganos como hojas, tallos y raíces. Además, estas células permiten que la planta crezca,
+        se defienda de agresiones externas y responda a cambios en el ambiente. Aunque son microscópicas, cada célula vegetal tiene un papel 
+        vital en el desarrollo, la nutrición y la supervivencia de la planta, demostrando la complejidad y la eficiencia de la vida a nivel celular.</p>
+        <p>
+           <h3>Partes de la célula vegetal</h3>
+
+<div class="contenido-flex">
+  <ul>
+    <li><strong>Pared celular:</strong> Da forma y protección a la célula.</li>
+    <br>
+    <li><strong>Membrana plasmática:</strong> Controla lo que entra y sale de la célula.</li>
+    <br>
+    <li><strong>Núcleo:</strong> Dirige las funciones de la célula y contiene el ADN.</li>
+    <br>
+    <li><strong>Citoplasma:</strong> Líquido donde se encuentran los orgánulos.</li>
+    <br>
+    <li><strong>Cloroplastos:</strong> Realizan la fotosíntesis.</li>
+    <br>
+    <li><strong>Vacuola central:</strong> Almacena agua y nutrientes.</li>
+    <br>
+    <li><strong>Mitocondrias:</strong> Producen energía.</li>
+    <br>
+    <li><strong>Retículo endoplasmático:</strong> Fabrica proteínas y lípidos.</li>
+    <br>
+    <li><strong>Aparato de Golgi:</strong> Empaqueta sustancias.</li>
+  </ul>
+
+  <img src="celula.jpg" alt="Célula vegetal" class="imagen-lado">
+
+  
+</div>
+<h2>ADN </h2>
+
+<div class="contenido-flex">
+  <div>
+    <p>
+     El ADN es una molécula muy larga que tiene una forma especial llamada doble hélice, parecida
+      a una escalera en espiral. Está formada por unidades más pequeñas llamadas nucleótidos, que
+       se organizan en un orden específico. Ese orden es el que determina la información genética 
+       de cada ser vivo, haciendo que cada organismo sea único. Aunque todas las células de un mismo
+        organismo tienen el mismo ADN, no todas lo usan de la misma manera, ya que cada tipo de célula activa solo la información que necesita.
+
+Además de guardar información genética, el ADN cumple un papel fundamental en la reproducción y en la continuidad 
+de la vida. Antes de que una célula se divida, el ADN se copia para que cada célula nueva reciba la misma información. 
+Este proceso asegura que las características del organismo se mantengan y se transmitan correctamente. Sin el ADN, las 
+células no podrían funcionar de forma ordenada ni responder a las señales necesarias para crecer y desarrollarse.
+    </p>
+    <p>
+     El ADN se encuentra principalmente dentro del núcleo de las células y está organizado en estructuras llamadas 
+     cromosomas. Su función es guardar y proteger la información necesaria para que las células se dividan correctamente 
+     y para que el organismo se desarrolle de manera adecuada. Gracias al ADN, las células saben cuándo crecer, cuándo 
+     repararse y cuándo producir nuevas células. También permite que los seres vivos se adapten al ambiente a lo largo
+     del tiempo mediante cambios llamados mutaciones, que pueden generar diversidad entre las especies.
+    </p>
+  </div>
+
+  <img src="adn.jpg" alt="ADN y fotosíntesis" class="imagen-lado">
+</div>
+<h2>Fotosintesis </h2>
+
+<div class="contenido-flex">
+  <div>
+    <p>
+    La fotosíntesis es un proceso vital que realizan las plantas, las algas y algunos organismos para producir su propio alimento.
+     A través de este proceso, los seres vivos captan la energía de la luz solar y la transforman en energía química que les permite
+      crecer y desarrollarse. La fotosíntesis también es muy importante para la vida en la Tierra porque produce oxígeno, un gas 
+      esencial para la respiración de muchos seres vivos, y forma la base de la mayoría de las cadenas alimenticias.
+
+Además de guardar información genética, el ADN cumple un papel fundamental en la reproducción y en la continuidad 
+de la vida. Antes de que una célula se divida, el ADN se copia para que cada célula nueva reciba la misma información. 
+Este proceso asegura que las características del organismo se mantengan y se transmitan correctamente. Sin el ADN, las 
+células no podrían funcionar de forma ordenada ni responder a las señales necesarias para crecer y desarrollarse.
+    </p>
+    <p>
+    La fotosíntesis es un proceso que permite a las plantas transformar la energía del Sol en energía útil para su crecimiento y mantenimiento.
+     Durante este proceso, las plantas producen sustancias que les sirven como alimento y que les permiten desarrollarse desde una semilla hasta
+      una planta adulta. Sin la fotosíntesis, las plantas no podrían sobrevivir ni cumplir su papel en los ecosistemas.
+
+Este proceso no solo beneficia a las plantas, sino también a otros seres vivos. La fotosíntesis es la base de la mayoría de las cadenas
+ alimenticias, ya que los animales obtienen su energía directa o indirectamente de las plantas. Además, al producir oxígeno, la fotosíntesis
+  permite la respiración de muchos organismos y ayuda a mantener condiciones adecuadas para la vida en la Tierra.
+
+La fotosíntesis también influye en el clima y en el equilibrio del planeta. Al utilizar dióxido de carbono, las plantas ayudan a
+ reducir la cantidad de este gas en la atmósfera. De esta manera, la fotosíntesis contribuye a regular el ciclo del carbono y a 
+ disminuir los efectos del cambio climático, demostrando su importancia para el medio ambiente.</p>
+ <p>
+ La fotosíntesis ocurre principalmente en las hojas de las plantas, donde la luz solar es absorbida y utilizada para iniciar el proceso. 
+ Este mecanismo permite transformar sustancias simples del ambiente en compuestos que sirven como fuente de energía. Además de alimentar
+  a la planta, la fotosíntesis ayuda a regular el equilibrio de los gases en la atmósfera y contribuye al ciclo del carbono, siendo un proceso
+   clave para mantener la vida y el equilibrio del planeta.
+    </p>
+
+    <div style="text-align: center; margin-top: 20px;">
+  <a href="#inicio" class="boton-inicio">⬆ Regresar al inicio</a>
+</div>
+
+  </div>
+
+  <img src="foto.jpg" alt="ADN y fotosíntesis" class="imagen-lado">
+
+  </div>
+</div>
+
+
+
+<div class="marco-rectangular" id="parcial2">
+  <h1>Parcial 2</h1>
+
+  <h2>Factores ambientales</h2>
+
+  <div class="contenido-flex">
+    <div>
+       <p>
+   Los factores ambientales son todas las condiciones del entorno que afectan la vida de los seres vivos. Incluyen elementos 
+   tanto vivos como no vivos y determinan cómo se desarrollan, crecen y sobreviven los organismos. Estos factores también influyen
+    en la distribución de las especies y en la forma en que interactúan entre sí y con su ambiente. Los cambios en los factores ambientales,
+     ya sean naturales o provocados por el ser humano, pueden alterar el equilibrio de los ecosistemas y afectar la biodiversidad.
+  </p>
+  <p>Los factores ambientales son todas las condiciones del entorno que afectan la vida de los organismos. Cada ecosistema tiene un conjunto
+     particular de factores que condicionan qué especies pueden vivir allí y cómo se relacionan entre sí. Estos factores no solo determinan 
+     la supervivencia de los seres vivos, sino también su comportamiento, su forma de alimentarse y su capacidad para adaptarse a los cambios 
+     del ambiente. Por ejemplo, en un desierto, la escasez de agua y las altas temperaturas obligan a las plantas y animales a desarrollar 
+     adaptaciones especiales para conservar líquidos y protegerse del calor.</p>
+
+     <h3>Factores bióticos</h3>
+     <p>Los factores bióticos son todos los seres vivos que forman parte de un ecosistema, incluyendo plantas, animales, hongos y microorganismos.
+       Estos organismos interactúan entre sí mediante relaciones como la competencia, la depredación, el parasitismo y la cooperación. Por ejemplo, las
+        plantas producen alimento mediante la fotosíntesis, que sirve de sustento a los herbívoros, y estos a su vez alimentan a los carnívoros. La presencia,
+         cantidad y comportamiento de los factores bióticos influyen directamente en la salud y estabilidad del ecosistema.Los factores bióticos incluyen todos
+          los organismos que forman parte de un ecosistema y sus interacciones. Las relaciones entre estos seres vivos pueden ser de cooperación, competencia,
+           depredación o simbiosis. Estas interacciones afectan la distribución y el crecimiento de las poblaciones. Por ejemplo, en un bosque, los árboles
+            grandes crean sombra, lo que limita el crecimiento de otras plantas que necesitan sol; al mismo tiempo, las aves y los insectos ayudan a polinizar 
+            flores y dispersar semillas, mostrando cómo la cooperación y la dependencia son esenciales para la supervivencia de muchas especies.</p>
+
+    <h3>Factores abióticos</h3>
+    <p>Los factores abióticos son los elementos no vivos del ambiente que afectan la vida de los seres vivos. Entre ellos se encuentran la luz solar,
+      la temperatura, el agua, el aire, el suelo y los minerales. Estos factores determinan el tipo de organismos que pueden vivir en un lugar y 
+      condicionan su crecimiento, reproducción y desarrollo. Por ejemplo, la cantidad de luz solar influye en la fotosíntesis de las plantas,
+       mientras que la temperatura puede afectar la actividad de los animales y la disponibilidad de agua en un ecosistema.Los factores abióticos 
+       son aquellos elementos del ambiente que no están vivos pero influyen directamente en la vida de los organismos. La luz solar, la temperatura,
+        la humedad, la calidad del suelo y la disponibilidad de agua son algunos ejemplos. Estos factores determinan qué especies pueden habitar 
+        un lugar y cómo se desarrollan. Por ejemplo, los peces necesitan agua limpia y oxigenada; si un río se contamina, muchas especies pueden
+         desaparecer, mostrando la importancia de mantener los factores abióticos en buen estado para la vida del ecosistema.</p>
+    </div>
+
+    <div>
+        <img src="factor.jpg" alt="Otro tema" class="imagen-lado">
+        <img src="66.jpg" alt="Otro tema" class="imagen-lado" style="margin-top: 10px;">
+    </div>
+  </div> <!-- fin de contenido-flex -->
+
+  <!-- TEXTO FINAL Y IMAGEN ABAJO -->
+  <div style="width: 100%; text-align: center; margin-top: 20px;">
+<H1>Tipos de ecosistemas</H1>
+    <H3> Ecosistemas acuaticos</H3>
+      <p>Los ecosistemas acuáticos son aquellos donde el agua es el componente principal y determinante para la vida de los organismos. Se dividen principalmente en agua dulce y agua salada. Los ecosistemas de agua dulce incluyen ríos, lagos, arroyos y humedales, mientras que los de agua salada abarcan océanos, mares y arrecifes de coral. En estos ecosistemas, la cantidad de luz, la temperatura, la salinidad y el oxígeno disuelto son factores fundamentales que afectan qué especies pueden vivir allí. Los ecosistemas acuáticos son muy importantes para la vida en el planeta, ya que regulan el clima, producen oxígeno y son fuente de alimento para millones de personas y animales. Además, albergan gran diversidad de especies, desde plantas y algas hasta peces, anfibios y mamíferos marinos, muchos de los cuales dependen de un equilibrio delicado para sobrevivir.</p>
+      <h3>Ecosistemas terrestres</h3>
+      <p>Los ecosistemas terrestres se desarrollan sobre la superficie sólida de la Tierra y se caracterizan por su gran diversidad de flora y fauna. Entre ellos se encuentran los bosques, selvas, praderas, desiertos y tundras, cada uno con condiciones climáticas y de suelo muy diferentes. Por ejemplo, los bosques tropicales presentan altas temperaturas y abundante lluvia, lo que permite que exista gran variedad de especies, mientras que los desiertos tienen escasa agua y temperaturas extremas, obligando a los organismos a adaptaciones especiales como almacenamiento de agua o hábitos nocturnos. Los ecosistemas terrestres son fundamentales para la vida, ya que producen oxígeno, almacenan carbono y ofrecen alimento y refugio para numerosos animales y plantas. Además, sustentan actividades humanas como la agricultura y la recolección de recursos naturales.</p>
+      <h3>Ecosistemas mixtos</h3>
+      <p>Los ecosistemas mixtos son aquellos en los que se combinan características de los ecosistemas terrestres y acuáticos. Un ejemplo claro son los humedales, las marismas, las manglares y las zonas ribereñas, donde el agua y la tierra interactúan de manera constante. En estos ecosistemas, los factores bióticos y abióticos están muy interrelacionados: el nivel del agua, la calidad del suelo, la vegetación y la fauna acuática y terrestre se influyen mutuamente. Los ecosistemas mixtos son muy productivos y ricos en biodiversidad, ya que ofrecen hábitats para especies que dependen tanto del agua como de la tierra. Además, cumplen funciones ecológicas importantes, como regular inundaciones, filtrar contaminantes y servir de refugio a aves migratorias y animales en peligro de extinción.</p>
+      <h3>Ecosistemas artificiales</h3>
+      <p>Los ecosistemas artificiales son creados o modificados por el ser humano para cubrir necesidades específicas, como la agricultura, la ganadería, los jardines, parques y acuarios. Aunque pueden contener organismos vivos, estos ecosistemas dependen en gran medida del control humano para mantener el equilibrio, como el riego, la fertilización o la limpieza de acuarios. A diferencia de los ecosistemas naturales, los artificiales suelen tener menos biodiversidad y requieren intervención constante para sobrevivir. Sin embargo, cumplen funciones importantes para la sociedad, como producir alimentos, recreación, educación y conservación de especies en peligro mediante zoológicos y reservas controladas.</p>
+      
+      
+      
+      <img src="tipos.jpg" alt="Imagen final" style="width: 300px; height: auto; border-radius: 10px; box-shadow: 2px 2px 8px rgba(0,0,0,0.3); margin-top: 10px;">
+  </div>
+  <div style="text-align: center; margin-top: 20px;">
+  <a href="#inicio" class="boton-inicio">⬆ Regresar al inicio</a>
+</div>
+
+</div> <!-- fin del marco-rectangular Parcial 2 -->
+
+
+
+
+<div class="marco-rectangular" id="parcial3">
+  <h1>Parcial 3</h1>
+
+  <h2>Consumismo</h2>
+
+  <div class="contenido-flex">
+    <div>
+      <p>El consumismo es un fenómeno social y económico que se basa en la compra constante de bienes y servicios, muchas veces más allá de 
+        las necesidades básicas. Este comportamiento se ve impulsado por la publicidad, las modas y la presión social, que promueven la idea
+         de que la felicidad y el éxito dependen de lo que se posee. Como resultado, las personas tienden a consumir en exceso sin reflexionar sobre las consecuencias.
+
+Uno de los principales problemas del consumismo es su impacto en el medio ambiente. La producción masiva de productos requiere grandes
+ cantidades de recursos naturales y energía, lo que provoca contaminación, deforestación y generación de residuos. Muchos objetos se
+  desechan rápidamente, aumentando la cantidad de basura y afectando negativamente a los ecosistemas del planeta.</p>
+
+<p>El consumismo también tiene efectos sociales y personales. Puede generar desigualdad, ya que no todas las personas tienen acceso 
+al mismo nivel de consumo, y fomenta la comparación constante entre individuos. A nivel personal, puede causar estrés, endeudamiento 
+y una sensación de insatisfacción permanente, ya que siempre se desea adquirir algo nuevo.
+
+Frente a esta situación, surge la importancia de promover un consumo responsable, que consiste en comprar solo lo necesario, reutilizar 
+productos y elegir opciones más sostenibles. Este tipo de consumo busca mejorar la calidad de vida sin dañar el entorno ni afectar 
+negativamente a la sociedad, fomentando valores como la conciencia, la solidaridad y el cuidado del planeta.</p>
+<a href="https://vt.tiktok.com/ZS5utUSLH/">Tik tok creativo</a>
+
+
+<h2>Huella hidrica</h2>
+<p>La huella hídrica es un indicador que mide la cantidad total de agua dulce que se utiliza para producir
+   los bienes y servicios que consume una persona, una comunidad o un país. Incluye no solo el agua que se 
+   usa directamente, como al bañarse o beber, sino también el agua empleada de forma indirecta en la producción 
+   de alimentos, ropa y otros productos de uso diario.
+
+Existen tres tipos de huella hídrica: la huella hídrica azul, que corresponde al uso de agua de ríos, lagos 
+y acuíferos; la huella hídrica verde, que se refiere al agua de lluvia utilizada principalmente en la agricultura; 
+y la huella hídrica gris, que representa la cantidad de agua necesaria para diluir los contaminantes y mantener la calidad del agua.</p>
+
+<p>El aumento de la huella hídrica está relacionado con el consumo excesivo y los hábitos poco responsables. Por ejemplo,
+   la producción de carne, ropa y productos industriales requiere grandes volúmenes de agua, lo que puede provocar escasez 
+   hídrica en algunas regiones. Esto afecta tanto al medio ambiente como a las comunidades que dependen de ese recurso para vivir.
+
+Reducir la huella hídrica es fundamental para promover un uso sostenible del agua. Algunas acciones incluyen ahorrar agua 
+en casa, evitar el desperdicio de alimentos, consumir productos locales y elegir opciones que requieran menos agua en su 
+producción. De esta manera, se contribuye al cuidado de un recurso vital para la vida y para las futuras generaciones.</p>
+
+<h2>Huella ecologica</h2>
+<p>La huella ecológica es un indicador que mide el impacto que tienen las actividades humanas sobre el medio ambiente.
+   Calcula la cantidad de recursos naturales que una persona, comunidad o país necesita para producir lo que consume y 
+   absorber los residuos que genera, especialmente el dióxido de carbono. Se expresa en hectáreas globales y permite
+    comparar el consumo con la capacidad de la Tierra para regenerarse.
+
+Cuando la huella ecológica es alta, significa que se están utilizando más recursos de los que el planeta puede renovar,
+ lo que provoca problemas como el agotamiento de recursos naturales, la pérdida de biodiversidad y el cambio climático. 
+ Factores como el uso excesivo de energía, el transporte contaminante, la deforestación y el consumismo aumentan considerablemente esta huella.</p>
+
+<p></p>La huella ecológica también evidencia desigualdades entre países y personas, ya que algunas poblaciones consumen muchos
+ más recursos que otras. Esto genera una presión ambiental global y afecta principalmente a las regiones más vulnerables,
+  que suelen sufrir con mayor intensidad las consecuencias del deterioro ambiental.
+
+Reducir la huella ecológica es clave para lograr un desarrollo sostenible. Acciones como ahorrar energía y agua, reciclar,
+ usar transporte público, consumir productos locales y responsables, y reducir el consumo innecesario ayudan a disminuir el 
+ impacto ambiental. Adoptar hábitos más conscientes permite cuidar el planeta y asegurar recursos para las futuras generaciones.</p>
+
+<h2>Huella del carbono</h2>
+<p>La huella de carbono es una medida ambiental que calcula la cantidad total de gases de efecto invernadero (GEI) que se liberan
+   a la atmósfera como consecuencia de las actividades humanas. Estos gases incluyen principalmente el dióxido de carbono (CO₂), 
+   pero también el metano (CH₄) y el óxido nitroso (N₂O). La huella de carbono puede calcularse a nivel individual, de una empresa,
+    de un producto o incluso de un país, y suele expresarse en toneladas de CO₂ equivalente.
+
+Las principales fuentes de la huella de carbono son el consumo de energía eléctrica, el transporte, la industria, la agricultura 
+y la gestión de residuos. Por ejemplo, el uso de vehículos que funcionan con combustibles fósiles, la generación de electricidad 
+a partir de carbón o gas, y la producción industrial generan grandes cantidades de emisiones contaminantes. Además, la ganadería 
+intensiva produce metano, un gas con un alto impacto en el calentamiento global.</p>
+
+<p>El aumento de la huella de carbono está directamente relacionado con el cambio climático. La acumulación de gases de efecto 
+invernadero en la atmósfera provoca un incremento de la temperatura media del planeta, lo que altera los patrones climáticos. 
+Como consecuencia, se producen sequías más intensas, inundaciones, olas de calor, incendios forestales y el derretimiento de
+ glaciares, afectando tanto a los ecosistemas como a las poblaciones humanas.
+
+La huella de carbono también tiene impactos sociales y económicos. Las comunidades más vulnerables suelen ser las más afectadas
+ por los efectos del cambio climático, aunque sean las que menos contribuyen a las emisiones. Esto genera desigualdad ambiental 
+ y problemas como la inseguridad alimentaria, la escasez de agua y el desplazamiento de personas por causas climáticas.</p>
+
+
+<div style="text-align: center; margin-top: 20px;">
+  <a href="#inicio" class="boton-inicio">⬆ Regresar al inicio</a>
+</div>
+
+
+    </div>
+    <div>
+
+
+      <img src="consumismo.jpg" alt="Descripción" class="imagen-lado">
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+      
+<img src="hidrica.jpg" alt="Descripción" class="imagen-lado">
+ <br>
+      <br>
+      <br>
+      <br>
+     <br>
+<img src="ecologica.jpg" alt="Descripción" class="imagen-lado">
+ <br>
+      <br>
+      <br>
+      <br>
+      <br>
+     <br>
+     <br>
+<img src="co2.jpg" alt="Descripción" class="imagen-lado">
+
+    </div>
+  </div>
+
+ 
+</div>
+
+
+
+  <!-- Script HORA + FECHA -->
+  <script>
+    function actualizarReloj() {
+      const ahora = new Date();
+
+      let horas = String(ahora.getHours()).padStart(2, '0');
+      let minutos = String(ahora.getMinutes()).padStart(2, '0');
+      let segundos = String(ahora.getSeconds()).padStart(2, '0');
+
+      let dia = String(ahora.getDate()).padStart(2, '0');
+      let mes = String(ahora.getMonth() + 1).padStart(2, '0');
+      let año = ahora.getFullYear();
+
+      document.getElementById("reloj").textContent =
+        horas + ":" + minutos + ":" + segundos + " | " +
+        dia + "/" + mes + "/" + año;
+    }
+
+    setInterval(actualizarReloj, 1000);
+    actualizarReloj();
+  </script>
+
+</body>
+</html>
+

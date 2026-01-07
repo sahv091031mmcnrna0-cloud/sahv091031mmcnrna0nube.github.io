@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>CECYTEM</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: serif;
+      background: linear-gradient(to bottom, #d0f0c0, #7ed485);
+    }
+
+    /* Barra superior */
+    .barra {
+      height: 120px;
+      background: linear-gradient(rgb(97, 141, 86), rgb(26, 78, 34));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+      color: white;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    }
+
+    /* Logo y título */
+    .logo-titulo {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .logo-titulo img {
+      height: 80px;
+      width: auto;
+    }
+
+    .logo-titulo h1 {
+      margin: 0;
+      font-size: 36px;
+    }
+
+    /* Recuadro del reloj */
+    .reloj-caja {
+      margin-top: 6px;
+      padding: 6px 14px;
+      background: linear-gradient(#1b5e20, #2e7d32);
+      border-radius: 10px;
+      box-shadow: 2px 2px 8px rgba(0,0,0,0.4);
+      font-size: 16px;
+      font-weight: bold;
+      color: white;
+      width: fit-content;
+    }
+
+    /* Botón inicio */
+    .boton-inicio {
+      text-decoration: none;
+      padding: 10px 18px;
+      background: linear-gradient(#4caf50, #2e7d32);
+      color: white;
+      font-size: 16px;
+      border-radius: 8px;
+      box-shadow: 2px 2px 6px rgba(0,0,0,0.3);
+      transition: 0.3s;
+    }
+
+    .boton-inicio:hover {
+      transform: scale(1.05);
+      background: linear-gradient(#66bb6a, #388e3c);
+    }
+
+    /* Contenedor texto + botones */
+    .menu-contenedor {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Texto encima de los botones */
+    .menu-texto {
+      font-size: 25px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .menu-texto span {
+      font-size: 20px;
+    }
+
+    /* Botones en barra */
+    .menu {
+      display: flex;
+      gap: 15px;
+    }
+
+    .menu a {
+      text-decoration: none;
+      padding: 10px 18px;
+      background: linear-gradient(#4caf50, #2e7d32);
+      color: white;
+      font-size: 16px;
+      border-radius: 8px;
+      box-shadow: 2px 2px 6px rgba(0,0,0,0.3);
+      transition: 0.3s;
+    }
+
+    .menu a:hover {
+      transform: scale(1.05);
+      background: linear-gradient(#66bb6a, #388e3c);
+    }
+
+    /* Contenido */
+    .contenido {
+      min-height: calc(100vh - 120px);
+      background: linear-gradient(to right, #7ed485, #376338);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Nombre completo del CECYTEM */
+    .nombre-completo {
+      font-size: 28px;
+      color: white;
+      margin-bottom: 20px;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    /* Marco */
+    .marco {
+      width: 70%;
+      margin-top: 10px;
+      padding: 20px;
+      border-radius: 15px;
+      background: linear-gradient(to bottom, #f9fff9, #d0f0c0);
+      box-shadow: 5px 5px 15px rgba(0,0,0,0.3);
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      transition: 0.3s;
+    }
+
+    .marco:hover {
+      box-shadow: 8px 8px 25px rgb(255, 255, 255);
+      transform: translateY(-5px);
+    }
+
+    .texto {
+      flex: 1;
+      font-size: 18px;
+    }
+
+    .marco h2 {
+      color: darkgreen;
+    }
+
+    .imagenes {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .imagen {
+      width: 400px;
+      border-radius: 10px;
+    }
+
+    .texto-abajo {
+      margin-top: 30px;
+      text-align: center;
+      color: rgb(255, 255, 255);
+    }
+    /* OVERLAY */
+#overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+/* FORMULARIO */
+#formulario {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  width: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  text-align: center;
+}
+
+#formulario h2 {
+  color: darkgreen;
+}
+
+#formulario input {
+  padding: 10px;
+  font-size: 16px;
+}
+
+#formulario button {
+  padding: 10px;
+  background: green;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+#formulario button:hover {
+  background: darkgreen;
+}
+
+  </style>
+</head>
+
+<body>
+<!-- FORMULARIO OBLIGATORIO -->
+<div id="overlay">
+  <form id="formulario">
+    <h2>Registro obligatorio</h2>
+
+    <input type="text" id="nombre" placeholder="Nombre completo" required>
+    <input type="email" id="correo" placeholder="Correo electrónico" required>
+    <input type="text" id="grupo" placeholder="Grupo" required>
+
+    <button type="submit">Entrar</button>
+  </form>
+</div>
+
+
+
+<div id="mensaje-visitante" style="display:none; color:white; font-size:24px; text-align:center; margin:20px;">
+</div>
+
+
+
+
+  <!-- Barra superior -->
+  <div class="barra">
+    <div class="logo-titulo">
+      <img src="https://images.seeklogo.com/logo-png/23/1/cecytem-logo-png_seeklogo-233620.png" alt="Logo CECYTEM">
+
+      <div>
+        <h1>CECYTEM</h1>
+        <div class="reloj-caja" id="reloj"></div>
+      </div>
+
+      <a href="CECYTEM.html" class="boton-inicio">Inicio</a>
+    </div>
+
+    <div class="menu-contenedor">
+      <div class="menu-texto">
+        Algunas de las materias que manejan en tercer trimestre 
+      </div>
+      <div class="menu">
+        <a href="metodologia.html">Metodología</a>
+        <a href="lengua.html">Lengua</a>
+        <a href="ecologia.html">Ecología</a>
+        <a href="orientacion.html">Orientación</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contenido -->
+  <div class="contenido">
+
+    <div class="nombre-completo">
+      Colegio de Estudios Científicos y Tecnológicos del Estado de México
+    </div>
+
+    <div class="marco">
+      <div class="texto">
+        <h2>Acerca del CECYTEM</h2>
+        <p>
+          El Colegio de Estudios Científicos y Tecnológicos del Estado de México (CECyTEM) es una institución pública de educación media superior comprometida con la
+          formación integral de los jóvenes. Su enfoque principal es ofrecer una educación de calidad orientada al desarrollo científico, tecnológico y humanístico, 
+          con el objetivo de preparar a los estudiantes para enfrentar los retos académicos, profesionales y sociales del siglo XXI. CECyTEM busca formar jóvenes 
+          responsables, críticos y creativos, capaces de aplicar sus conocimientos en beneficio de su comunidad y del país.
+        </p>
+        <h2>¿Qué ofrece CECYTEM?</h2>
+        <ul>
+          <li><strong>Certificado de bachillerato:</strong> Al finalizar sus estudios, los estudiantes obtienen el certificado de educación media superior, el cual les permite
+             continuar con estudios universitarios o incorporarse al ámbito laboral con una base sólida de conocimientos generales.</li>
+          <br>
+          <li><strong>Formación técnica especializada:</strong> Los alumnos tienen la oportunidad de recibir educación en áreas técnicas y científicas específicas, lo que les
+             proporciona habilidades prácticas y conocimientos aplicables en diferentes sectores productivos. Esto les da ventaja en el mundo laboral, ya que pueden desempeñarse 
+             de manera competente en su área de formación.</li>
+          <br>
+          <li><strong>Preparación para la universidad o el trabajo:</strong> CECyTEM combina la enseñanza académica con la orientación profesional. Los estudiantes reciben 
+            preparación para continuar sus estudios en instituciones de educación superior, así como para incorporarse al mercado laboral de manera eficiente y competitiva.
+             Además, se fomenta el desarrollo de competencias en tecnología, comunicación, investigación y pensamiento crítico, lo que contribuye a su crecimiento personal 
+             y profesional.</li>
+        </ul>
+      </div>
+
+      <div class="imagenes">
+        <img class="imagen" src="CUAUTITLÁN.jpg" alt="CECYTEM" style="height:300px;">
+        <img class="imagen" src="cecy.jpg" alt="CECYTEM 2" style="width:400px;">
+      </div>
+    </div>
+  </div>
+
+  <!-- Script HORA + FECHA (JavaScript) -->
+  <script>
+    function actualizarReloj() {
+      const ahora = new Date();
+
+      let horas = String(ahora.getHours()).padStart(2, '0');
+      let minutos = String(ahora.getMinutes()).padStart(2, '0');
+      let segundos = String(ahora.getSeconds()).padStart(2, '0');
+
+      let dia = String(ahora.getDate()).padStart(2, '0');
+      let mes = String(ahora.getMonth() + 1).padStart(2, '0');
+      let año = ahora.getFullYear();
+
+      document.getElementById('reloj').innerHTML =
+        horas + ":" + minutos + ":" + segundos + " | " +
+        dia + "/" + mes + "/" + año;
+    }
+
+    setInterval(actualizarReloj, 1000);
+    actualizarReloj();
+  </script>
+
+
+
+
+<script>
+  document.getElementById("formulario").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    // contador de visitas (local)
+    let visitas = localStorage.getItem("contadorVisitas");
+
+    if (visitas === null) {
+      visitas = 1;
+    } else {
+      visitas = parseInt(visitas) + 1;
+    }
+
+    localStorage.setItem("contadorVisitas", visitas);
+
+    // ocultar formulario
+    document.getElementById("overlay").style.display = "none";
+
+    // mostrar mensaje
+    const mensaje = document.getElementById("mensaje-visitante");
+    mensaje.innerHTML = `🎉 Felicidades, eres el visitante número <strong>${visitas}</strong>`;
+    mensaje.style.display = "block";
+   
+ 
+  });
+
+</script>
+
+
+
+
+
+
+
+<!-- COLLAGE DE 4 MARCOS -->
+ <CENTER><h1 style="color: white; text-align: center; font-size: 48px; margin-bottom: 30px;">Nuestra Misión, Visión y Objetivos</h1></CENTER>
+<div class="collage-container">
+   
+
+  <div class="collage-row">
+    <div class="collage-marco">
+      <h3>Mision</h3>
+      <p>Ser una página educativa de referencia para los estudiantes de tercer semestre del CECyTEM, facilitando el acceso a información clara y útil sobre sus materias.</p>
+     
+    </div>
+    <div class="collage-marco">
+      <h3>Vision</h3>
+      <p>Brindar recursos, resúmenes y herramientas que apoyen el aprendizaje de los estudiantes, haciendo más fácil comprender y organizar los contenidos de sus materias.</p>
+      
+    </div>
+    <div class="collage-marco">
+      <h3>Objetivo</h3>
+      <p>Ayudar a los alumnos a mejorar su rendimiento académico proporcionando información clara, organizada y accesible de cada materia del tercer semestre.</p>
+     
+    </div>
+    
+  </div>
+
+</div>
+
+<style>
+/* ESTILO PARA EL COLLAGE DE 4 MARCOS */
+.collage-container {
+  width: 90%;
+  margin: 40px auto;
+  display: flex;
+  justify-content: center;
+}
+
+.collage-row {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.collage-marco {
+  background: linear-gradient(to bottom, #ffe7e7, #ffebeb);
+  border-radius: 15px;
+  box-shadow: 5px 5px 15px rgba(0,0,0,0.3);
+  padding: 20px;
+  flex: 1 1 22%; /* permite 4 marcos por fila */
+  max-width: 280px;
+  text-align: center;
+  color: black;
+}
+
+.collage-marco h3 {
+  color: rgb(42, 119, 18);
+  margin-bottom: 10px;
+}
+
+.collage-marco p {
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.collage-marco img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 3px 3px 10px rgba(0,0,0,0.4);
+}
+</style>
+
+</body>
+</html>

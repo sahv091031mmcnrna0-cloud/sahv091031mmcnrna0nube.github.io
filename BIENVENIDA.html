@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Bienvenida</title>
+</head>
+<body style="
+    margin: 0;
+    height: 100vh;
+    background-image: url('OLA5.jpg');
+    background-size: cover;       /* La imagen ocupa toda la pantalla */
+    background-repeat: no-repeat; /* No se repite */
+    background-position: center;  /* Centrada */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;      /* Centra verticalmente */
+    align-items: center;          /* Centra horizontalmente */
+    font-family: Arial, sans-serif;
+">
+
+    <!-- Texto centrado -->
+    <h1 style="color: white; text-shadow: 2px 2px 5px black;">¡Bienvenido al CECYTEM!b b</h1>
+
+    <!-- Botón estilizado -->
+    <a href="CECYTEM.html" style="text-decoration: none;">
+        <button style="
+            padding: 15px 30px;
+            font-size: 18px;
+            background: linear-gradient(to right, #7a5aec, #5d5097);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+            transition: 0.3s;
+        " onmouseover="this.style.transform='scale(1.1)';" onmouseout="this.style.transform='scale(1)';">
+            Ir a la página
+        </button>
+    </a>
+
+</body>
+</html>

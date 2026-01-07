@@ -1,0 +1,385 @@
+<!DOCTYPE html> 
+<html lang="es"> 
+<head> 
+    <meta charset="UTF-8"> 
+    <title>Metodología</title> 
+    <style> 
+        body { 
+            margin: 0; 
+            font-family: serif; 
+            background: linear-gradient(to right, #d47e7e, #992929); 
+        } 
+        .barra { 
+            height: 120px; 
+            background: linear-gradient(rgb(156, 76, 76), rgb(92, 34, 34)); 
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between; 
+            padding: 0 40px; 
+            color: white; 
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3); 
+        } 
+        .logo-titulo { 
+            display: flex; 
+            align-items: center; 
+            gap: 15px; 
+        } 
+        .logo-titulo img { 
+            height: 80px; 
+            width: auto; 
+        } 
+        .logo-titulo h1 { 
+            margin: 0; 
+            font-size: 36px; 
+        } 
+        .reloj-caja { 
+            margin-top: 6px; 
+            padding: 6px 14px; 
+            background: linear-gradient(#6d1212, #ac2f2f); 
+            border-radius: 10px; 
+            box-shadow: 2px 2px 8px rgba(0,0,0,0.4); 
+            font-size: 16px; 
+            font-weight: bold; 
+            color: white; 
+            width: fit-content; 
+            text-align: center;
+        } 
+        .boton-inicio { 
+            text-decoration: none; 
+            padding: 10px 18px; 
+            background: linear-gradient(#ec5a5a, #ac2f2f); 
+            color: white; 
+            font-size: 16px; 
+            border-radius: 8px; 
+            box-shadow: 2px 2px 6px rgba(0,0,0,0.3); 
+            transition: 0.3s; 
+        } 
+        .boton-inicio:hover { 
+            transform: scale(1.05); 
+            background: linear-gradient(#df6b6b, #6d1212); 
+        } 
+        .menu-contenedor { 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            gap: 10px; 
+        } 
+        .menu-texto { 
+            font-size: 25px; 
+        } 
+        .menu { 
+            display: flex; 
+            gap: 15px; 
+        } 
+        .menu a { 
+            text-decoration: none; 
+            padding: 10px 18px; 
+            background: linear-gradient(#eb7171, #d12323); 
+            color: white; 
+            font-size: 16px; 
+            border-radius: 8px; 
+            box-shadow: 2px 2px 6px rgba(0,0,0,0.3); 
+            transition: 0.3s; 
+        } 
+        .menu a:hover { 
+            transform: scale(1.05); 
+            background: linear-gradient(#da9696, #daa0a0); 
+        } 
+        .contenido { 
+            padding: 40px; 
+            color: white; 
+            text-align: center; 
+        } 
+        .marco-info { 
+            width: 70%; 
+            max-width: 1000px; 
+            margin: 20px auto; 
+            padding: 20px; 
+            border-radius: 15px; 
+            background: linear-gradient(to bottom, #ffe7e7, #ffebeb); 
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.3); 
+            display: flex; 
+            align-items: flex-start; 
+            gap: 20px; 
+            min-height: 200px; 
+            color: rgb(0, 0, 0); 
+            text-align: left; 
+        } 
+        .marco-info .texto { 
+            flex: 1; 
+            font-size: 18px; 
+        } 
+        .marco-info h2 { 
+            color: rgb(134, 19, 19); 
+        } 
+        .marco-largo { 
+            width: 90%; 
+            max-width: 1200px; 
+            margin: 30px auto; 
+            padding: 30px; 
+            border-radius: 15px; 
+            background: linear-gradient(to bottom, #ffe7e7, #ffebeb); 
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.3); 
+            display: flex; 
+            gap: 30px; 
+            color: black; 
+            text-align: left; 
+        } 
+        .marco-largo .texto { 
+            flex: 2; 
+            font-size: 18px; 
+        } 
+        .imagenes { 
+            flex: 1; 
+            display: flex; 
+            flex-direction: column; 
+            gap: 15px; 
+        } 
+        .imagenes img { 
+            width: 100%; 
+            border-radius: 10px; 
+            box-shadow: 3px 3px 10px rgba(0,0,0,0.4); 
+        } 
+        .img-cascada { width: 320px; height: 350px; object-fit: cover; } 
+        .img-marco1 { width: 300px; height: 350px; object-fit: cover; } 
+        .img-marco2 { width: 320px; height: 360px; object-fit: cover; } 
+        .img-marco3 { width: 340px; height: 370px; object-fit: cover; } 
+        .anclas-botones { 
+            display: flex; 
+            justify-content: center; 
+            flex-wrap: wrap; 
+            gap: 12px; 
+            margin: 20px 0; 
+        } 
+        .anclas-botones a { 
+            text-decoration: none; 
+            padding: 10px 20px; 
+            background: linear-gradient(#ec5a5a, #ac2f2f); 
+            color: white; 
+            font-size: 16px; 
+            border-radius: 8px; 
+            box-shadow: 2px 2px 6px rgba(0,0,0,0.3); 
+            transition: 0.3s; 
+        } 
+        .anclas-botones a:hover { 
+            transform: scale(1.05); 
+            background: linear-gradient(#df6b6b, #6d1212); 
+        } 
+        .collage-container { 
+            width: 90%; 
+            margin: 40px auto; 
+            display: flex; 
+            justify-content: center; 
+        } 
+        .collage-row { 
+            display: flex; 
+            gap: 20px; 
+            flex-wrap: wrap; 
+            justify-content: center; 
+        } 
+        .collage-marco { 
+            background: linear-gradient(to bottom, #ffe7e7, #ffebeb); 
+            border-radius: 15px; 
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.3); 
+            padding: 20px; 
+            flex: 1 1 22%; 
+            max-width: 280px; 
+            text-align: center; 
+            color: black; 
+        } 
+        .collage-marco h3 { 
+            color: rgb(134, 19, 19); 
+            margin-bottom: 10px; 
+        } 
+        .collage-marco p { 
+            font-size: 16px; 
+            margin-bottom: 10px; 
+        } 
+        .collage-marco img { 
+            width: 100%; 
+            height: 150px; 
+            object-fit: cover; 
+            border-radius: 10px; 
+            box-shadow: 3px 3px 10px rgba(0,0,0,0.4); 
+        } 
+    </style> 
+</head> 
+<body> 
+    <div class="barra"> 
+        <div class="logo-titulo"> 
+            <img src="logo.png" alt="Logo CECYTEM"> 
+            <div> 
+                <h1>CECYTEM</h1> 
+                <div class="reloj-caja" id="reloj">Cargando...</div> 
+            </div> 
+            <a href="index.html" class="boton-inicio">Inicio</a> 
+        </div> 
+        <div class="menu-contenedor"> 
+            <div class="menu-texto">Algunas de las materias que manejan en tercer trimestre</div> 
+            <div class="menu"> 
+                <a href="metodologia.html">Metodología</a> 
+                <a href="lengua.html">Lengua</a> 
+                <a href="ecologia.html">Ecología</a> 
+                <a href="orientacion.html">Orientación</a> 
+            </div> 
+        </div> 
+    </div> 
+    <div class="contenido"> 
+        <h1>Metodologias agiles para el desarrollo de software</h1> 
+        <div class="marco-info"> 
+            <div class="texto"> 
+                <h2> ¿Qué es una metodología agil?</h2> 
+                <p> Una metodología ágil es un enfoque para organizar y gestionar proyectos de manera flexible, rápida y adaptativa. A diferencia de los métodos tradicionales, donde todo se planifica desde el inicio y se sigue al pie de la letra, las metodologías ágiles permiten cambiar y mejorar el proyecto mientras se está desarrollando, según las necesidades o problemas que surjan. </p> 
+                <ul> 
+                    <li><strong>Ejemplo sencillo:</strong> Si quieres hacer un mural, la metodología ágil sería dividirlo en partes, probar cada sección y mejorarla según los comentarios antes de seguir.</li> 
+                </ul> 
+                <h2>¿Para que sirve?</h2> 
+                <ul> 
+                    <li><strong>Organizar el trabajo:</strong> Evita que hagas cosas al azar.</li> 
+                    <li><strong>Ahorrar tiempo y esfuerzo:</strong> Siguiendo pasos claros, no pierdes energía.</li> 
+                    <li><strong>Asegurar resultados consistentes:</strong>Si sigues la metodología correctamente, puedes repetir el éxito varias veces.</li> 
+                    <li><strong>Facilitar el aprendizaje y la enseñanza:</strong>Otros pueden entender y replicar tu trabajo.</li> 
+                </ul> 
+                <br> 
+                <h2>Tipos de metodologías</h2> 
+                <p> 
+                    <strong>1. Metodologías científicas:</strong> Se usan para investigar y descubrir conocimientos de manera organizada. Siguen pasos como observar, preguntar, crear hipótesis, experimentar y sacar conclusiones. Esto asegura resultados confiables que otros pueden repetir. Un ejemplo clásico es el método científico de Galileo o Newton.<br><br> 
+                    <strong>2. Metodologías de trabajo o proyectos:</strong> Ayudan a organizar tareas y proyectos de forma eficiente, planificando, asignando tareas y midiendo avances. Se usan mucho en entornos laborales y tecnológicos. Ejemplos conocidos son Scrum y Kanban, útiles para coordinar equipos y cumplir objetivos.<br><br> 
+                    <strong>3. Metodologías educativas:</strong> Se diseñan para enseñar de manera efectiva, fomentando que los estudiantes aprendan haciendo y participando. No solo memorizan, sino que desarrollan habilidades, pensamiento crítico y resolución de problemas. Ejemplos son aprendizaje basado en proyectos y aprendizaje cooperativo, que hacen el aprendizaje más dinámico y real.<br><br> 
+                    <strong>4. Metodologías de investigación social:</strong> Sirven para estudiar comportamientos y fenómenos sociales, ayudando a entender problemas y tomar decisiones con datos. Se usan técnicas como encuestas, entrevistas y estudios de caso para analizar tendencias y necesidades de grupos específicos. 
+
+                    <a href="https://youtube.com/shorts/2AmrDrFJxgo?si=A6sibrEo4AxhyxcG">Video de scrumban y jira</a>
+
+                </p> 
+            </div> 
+        </div> 
+        <h1>Metodologías de desarrollo y gestión de proyectos</h1> 
+        <br> <br> 
+        <div class="anclas-botones" id="anclas"> 
+            <a href="#cascada">Cascada</a> 
+            <a href="#scrum">Scrum</a> 
+            <a href="#espiral">Espiral</a> 
+            <a href="#xp">XP</a> 
+            <a href="#kanban">Kanban</a> 
+        </div> 
+        <br> <br> 
+        <div class="marco-largo" id="cascada"> 
+            <div class="texto"> 
+                <h2>Metodo de Cascada</h2> 
+                <p> El método de cascada es un modelo tradicional de gestión de proyectos que sigue una estructura rígida y secuencial, donde cada fase debe finalizar completamente antes de iniciar la siguiente. Fue presentado en 1970 por el ingeniero de software Winston W. Royce, aunque ya se usaban ideas similares desde la década de 1950 en proyectos de ingeniería. Este método enfatiza la planificación y documentación detallada desde el inicio del proyecto. Sus ventajas incluyen una clara definición de etapas, facilidad de control y seguimiento, y una documentación completa que facilita el mantenimiento. No obstante, sus desventajas son la baja flexibilidad ante cambios, el alto riesgo si los requisitos iniciales son incorrectos y la entrega del producto final solo al final del proyecto, lo que puede generar insatisfacción del cliente. </p> 
+                <p> Una de las principales características del método de cascada es la fuerte importancia que da a la documentación, ya que cada etapa debe quedar bien definida y documentada antes de continuar. Entre sus ventajas se encuentran la facilidad de planificación y control del proyecto, la claridad en los roles y responsabilidades del equipo, y su utilidad en proyectos pequeños o con requisitos muy claros y estables. Además, es un modelo sencillo de entender, lo que lo hace adecuado para equipos con poca experiencia en metodologías ágiles. </p> 
+                <p> El método de cascada no solo es un modelo lineal, sino que también es uno de los primeros enfoques formales de ingeniería de software, basado en la lógica de ingeniería clásica, donde se busca que cada etapa esté perfectamente definida antes de pasar a la siguiente. Una característica menos conocida es que cada fase tiene una “entrada” y una “salida” clara, es decir, el producto de cada etapa sirve como insumo para la siguiente. Por ejemplo, el análisis de requisitos genera un documento de especificaciones que luego se utiliza para diseñar el sistema; el diseño genera planos que se usan para codificar, y así sucesivamente. <br> <br> Otra cosa importante es que aunque a menudo se critica por su rigidez, el método de cascada sirve como base conceptual para otros modelos de desarrollo, como el modelo en V, que es una variación que incluye pruebas en paralelo con cada fase, o el modelo iterativo, que adapta la idea de fases secuenciales pero permite repetirlas. Además, el método de cascada es especialmente útil en entornos donde la seguridad o la confiabilidad son críticas, como sistemas bancarios, aeronáuticos o industriales, porque la documentación detallada y la planificación estricta reducen riesgos de errores graves. </p> 
+                <a href="#anclas" class="anclas-botones">Regresar a métodos</a> 
+            </div> 
+            <div class="imagenes"> 
+                <img src="OLI.webp" class="img-cascada"> 
+                <img src="casca.jpg" class="img-cascada"> 
+            </div> 
+        </div> 
+        <br> <br> 
+        <div class="marco-largo" id="scrum"> 
+            <div class="texto"> 
+                <h2>Metodo Scrum</h2> 
+                <p> Scrum es un marco de trabajo ágil usado principalmente en el desarrollo de software, aunque hoy en día también se aplica en otros tipos de proyectos. Surgió en la década de 1990, creado por Jeff Sutherland y Ken Schwaber, como una forma de organizar el trabajo de equipos de manera más flexible y eficiente frente a los cambios. A diferencia del método de cascada, Scrum divide el proyecto en iteraciones cortas llamadas sprints, que suelen durar entre 2 y 4 semanas, y en cada sprint se entrega una versión funcional del producto. </p> 
+                <p> Entre sus ventajas destacan la flexibilidad ante cambios, la entrega rápida de productos funcionales, la mejora continua, la comunicación constante del equipo y la alta participación del cliente. Sus desventajas incluyen que puede ser difícil de implementar si el equipo no tiene experiencia, requiere compromiso constante de todos los miembros y puede ser menos efectivo en proyectos muy grandes sin adaptación. </p> 
+                <h2>Scrum se basa en tres roles principales:</h2> 
+                <ul> 
+                    <li><strong>Product Owner:</strong> Define las prioridades del proyecto y representa la visión del cliente.</li> 
+                    <li><strong>Scrum Master:</strong>Facilita el proceso, ayuda al equipo a seguir las reglas de Scrum y elimina obstáculos.</li> 
+                    <li><strong>Equipo de desarrollo:</strong>Personas que crean el producto, de manera autoorganizada y colaborativa.</li> 
+                </ul> 
+                <a href="#anclas" class="anclas-botones">Regresar a métodos</a> 
+            </div> 
+            <div class="imagenes"> 
+                <img src="OLA2.png" class="img-cascada"> 
+            </div> 
+        </div> 
+        <br> <br> 
+        <div class="marco-largo" id="espiral"> 
+            <div class="texto"> 
+                <h2>Metodo Espiral</h2> 
+                <p> El método de espiral es un modelo de desarrollo de software que combina elementos del modelo de cascada con un enfoque iterativo y centrado en la gestión de riesgos. Fue propuesto por Barry Boehm in 1986 y su objetivo principal es minimizar riesgos y mejorar la calidad del producto a medida que se avanza en el proyecto. La característica más importante del método de espiral es que el desarrollo se realiza en ciclos o espirales, y en cada ciclo se llevan a cabo cuatro actividades principales: planificación, análisis de riesgos, desarrollo y evaluación con el cliente. Esto permite que el proyecto se vaya refinando de manera progresiva, detectando problemas y ajustando requisitos antes de avanzar demasiado. </p> 
+                <p> Entre sus ventajas, el método de espiral permite identificar y gestionar riesgos desde etapas tempranas, facilita la adaptación a cambios en los requisitos y entrega versiones funcionales del producto en cada ciclo, lo que mejora la retroalimentación del cliente. Además, es muy útil para proyectos grandes y complejos donde la incertidumbre es alta, porque combina la planificación estructurada con la flexibilidad iterativa. <br> <br> Entre sus desventajas, el método de espiral puede ser complejo de gestionar y requiere un equipo con experiencia y buena planificación. </p> 
+                <a href="#anclas" class="anclas-botones">Regresar a métodos</a> 
+            </div> 
+            <div class="imagenes"> 
+                <img src="3.jpg" class="img-marco1"> 
+            </div> 
+        </div> 
+        <br> <br> 
+        <div class="marco-largo" id="xp"> 
+            <div class="texto"> 
+                <h2>Metodo XP (Extreme Programming)</h2> 
+                <p> Extreme Programming, conocido como XP, es una metodología ágil enfocada en mejorar la calidad del software y la capacidad de respuesta a los cambios en los requisitos. Fue creada por Kent Beck en la década de 1990 como parte de las metodologías ágiles para el desarrollo de software. XP propone un enfoque muy colaborativo y flexible, basado en ciclos cortos de desarrollo, retroalimentación constante del cliente y prácticas de programación orientadas a reducir errores, como la programación en pareja (pair programming), pruebas frecuentes (test-driven development) y la integración continua. </p> 
+                <p> Entre sus ventajas, XP permite entregar software funcional de forma rápida, mejora la comunicación entre desarrolladores y clientes, facilita la adaptación a cambios de requisitos y ayuda a mantener un código de alta calidad mediante pruebas constantes. También fomenta la colaboración dentro del equipo y asegura que los problemas se detecten y solucionen de manera temprana. </p> 
+                <a href="#anclas" class="anclas-botones">Regresar a métodos</a> 
+            </div> 
+            <div class="imagenes"> 
+                <img src="4.jpg" class="img-marco2"> 
+            </div> 
+        </div> 
+        <br> <br> 
+        <div class="marco-largo" id="kanban"> 
+            <div class="texto"> 
+                <h2>Kanban</h2> 
+                <p> Kanban es una metodología ágil enfocada en la gestión visual del trabajo y la optimización del flujo de tareas dentro de un equipo o proyecto. Surgió en la década de 1940 en la industria automotriz japonesa, especialmente en Toyota, como un sistema para controlar la producción y reducir desperdicios, aunque más tarde fue adaptado al desarrollo de software y otros proyectos de gestión. Kanban utiliza tableros visuales donde las tareas se representan mediante tarjetas y se mueven a través de columnas que reflejan el estado del trabajo, como “Por hacer”, “En progreso” y “Terminado”. Esto permite al equipo ver el avance del proyecto en tiempo real y detectar cuellos de botella o problemas rápidamente. </p> 
+                <p> Entre sus ventajas, Kanban ayuda a mejorar la eficiencia del equipo, proporciona visibilidad del trabajo, permite la entrega continua y facilita la identificación de bloqueos o tareas pendientes. Además, fomenta la mejora continua y puede aplicarse a diferentes tipos de proyectos y áreas, no solo al software. </p> 
+                <a href="#anclas" class="anclas-botones">Regresar a métodos</a> 
+            </div> 
+            <div class="imagenes"> 
+                <img src="22.jpg" class="img-marco3"> 
+            </div> 
+        </div> 
+    </div> 
+   <center><h2 style="color: #ffffff; font-size: 50px;">Diagramas de flujo y draw.io</h2></center>
+    <div class="collage-container"> 
+        <div class="collage-row"> 
+            <div class="collage-marco"> 
+                <h3>Diagrama de flujo logico</h3> 
+                <p>Un diagrama de flujo lógico es un esquema gráfico que muestra los pasos de un proceso o algoritmo usando símbolos como óvalos,
+                     rectángulos y rombos, con flechas que indican la secuencia, facilitando su comprensión y análisis.</p> 
+              <img src="logico.jpg" alt="Imagen 1" width="100" height="400">
+
+            </div> 
+            <div class="collage-marco"> 
+                <h3>Diagrama de flujo de datos</h3> 
+                <p>Un diagrama de flujo de datos es un esquema que representa cómo la información se mueve dentro de un sistema, mostrando 
+                    entradas, procesos, almacenes y salidas de datos, lo que ayuda a entender y analizar el flujo de información.</p> 
+                             <img src="datos.jpg" alt="Imagen 2" width="300" height="200">
+
+            </div> 
+            <div class="collage-marco"> 
+                <h3>Diagrama de flujo de procesos</h3> 
+                <p>Un diagrama de flujo de procesos es un esquema que representa gráficamente las etapas o actividades de un proceso,
+                     mostrando cómo se conectan y el orden en que se realizan, facilitando su comprensión y mejora.</p> 
+                <img src="procesos.jpg" alt="Imagen 3"> 
+            </div> 
+            <div class="collage-marco"> 
+                <h3>Draw.io</h3> 
+                <p>Draw.io es una herramienta en línea gratuita para crear diagramas de todo tipo, como diagramas de flujo, de datos o de procesos.
+                     Permite arrastrar y soltar formas, conectarlas con flechas y personalizar colores y textos, facilitando la visualización y
+                      organización de información de manera rápida y clara.</p> 
+                <img src="draw.jpg" alt="Imagen 4"> 
+            </div> 
+        </div> 
+    </div>
+
+    <script>
+        function actualizarReloj() {
+            const ahora = new Date();
+            const dia = String(ahora.getDate()).padStart(2, '0');
+            const mes = String(ahora.getMonth() + 1).padStart(2, '0');
+            const anio = ahora.getFullYear();
+            const horas = String(ahora.getHours()).padStart(2, '0');
+            const minutos = String(ahora.getMinutes()).padStart(2, '0');
+            const segundos = String(ahora.getSeconds()).padStart(2, '0');
+            
+            const fechaHora = `${dia}/${mes}/${anio} - ${horas}:${minutos}:${segundos}`;
+            document.getElementById('reloj').textContent = fechaHora;
+        }
+
+        setInterval(actualizarReloj, 1000);
+        actualizarReloj();
+    </script>
+</body> 
+</html>

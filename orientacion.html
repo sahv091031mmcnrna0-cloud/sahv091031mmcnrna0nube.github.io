@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Orientacion</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: serif;
+      background: linear-gradient(to right, #6de0f0, #046779);
+    }
+
+    /* Barra superior */
+    .barra {
+      height: 120px;
+      background: linear-gradient(rgb(126, 225, 238), rgb(2, 134, 151));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+      color: white;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    }
+
+    /* Logo y título */
+    .logo-titulo {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .logo-titulo img {
+      height: 80px;
+      width: auto;
+    }
+
+    .logo-titulo h1 {
+      margin: 0;
+      font-size: 36px;
+    }
+
+    /* Recuadro del reloj */
+    .reloj-caja {
+      margin-top: 6px;
+      padding: 6px 14px;
+      background: linear-gradient(#66ddf1, #017a83);
+      border-radius: 10px;
+      box-shadow: 2px 2px 8px rgba(0,0,0,0.4);
+      font-size: 16px;
+      font-weight: bold;
+      color: white;
+      width: fit-content;
+    }
+
+    /* Botón inicio */
+    .boton-inicio { 
+            text-decoration: none; 
+            padding: 10px 18px; 
+            background: linear-gradient(#9affdd, #00a5a5); 
+            color: white; 
+            font-size: 16px; 
+            border-radius: 8px; 
+            box-shadow: 2px 2px 6px rgba(0,0,0,0.3); 
+            transition: 0.3s; 
+        } 
+
+    .boton-inicio:hover {
+      transform: scale(1.05);
+      background: linear-gradient(#76def8, #047272);
+    }
+
+    /* Contenedor texto + botones */
+    .menu-contenedor {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .menu-texto {
+      font-size: 25px;
+    }
+
+    /* Botones en barra */
+    .menu {
+      display: flex;
+      gap: 15px;
+    }
+
+    .menu a {
+      text-decoration: none;
+      padding: 10px 18px;
+      background: linear-gradient(#66e8ec, hsl(180, 67%, 34%));
+      color: white;
+      font-size: 16px;
+      border-radius: 8px;
+      box-shadow: 2px 2px 6px rgba(0,0,0,0.3);
+      transition: 0.3s;
+    }
+
+    .menu a:hover {
+      transform: scale(1.05);
+      background: linear-gradient(#5af0f5, #06a893);
+    }
+
+    /* Contenido */
+    .contenido {
+      padding: 40px;
+      color: white;
+      text-align: center;
+    }
+    /* Contenedor del cuestionario */
+.cuestionario {
+  max-width: 800px;
+  margin: auto;
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  color: #024b55;
+}
+
+/* Cada pregunta */
+.pregunta {
+  background: #e8f9fb;
+  padding: 15px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  text-align: left;
+}
+
+/* Texto de pregunta */
+.pregunta p {
+  font-weight: bold;
+}
+
+/* Opciones */
+.pregunta label {
+  display: block;
+  margin-left: 10px;
+  cursor: pointer;
+}
+
+/* Botón */
+.boton-resultado {
+  display: block;
+  margin: 20px auto;
+  padding: 12px 25px;
+  font-size: 18px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(#66e8ec, #048b9a);
+  color: white;
+  cursor: pointer;
+  box-shadow: 2px 2px 8px rgba(0,0,0,0.4);
+  transition: 0.3s;
+}
+
+.boton-resultado:hover {
+  transform: scale(1.05);
+  background: linear-gradient(#5af0f5, #06a893);
+}
+
+/* Resultado */
+#resultado {
+  text-align: center;
+  font-size: 22px;
+  margin-top: 20px;
+}
+
+/* Título de sección */
+.titulo-seccion {
+  font-size: 32px;
+  color: white;
+  margin-bottom: 30px;
+}
+
+/* Contenedor de los marcos */
+.marcos {
+  display: flex;
+  flex-direction: column; /* uno debajo del otro */
+  align-items: center;
+  gap: 25px;
+  margin-bottom: 40px;
+}
+
+.marco img {
+  width: 100%;      /* ocupa todo el ancho del contenedor */
+  height: auto;     /* altura se ajusta automáticamente para mantener proporción */
+  max-height: 400px; /* opcional, límite máximo de altura */
+  border-radius: 10px;
+  margin-bottom: 15px;
+  object-fit: cover; /* mantiene buen recorte si la altura se fija */
+}
+
+
+
+/* Cada marco */
+.marco {
+  background: #ffffff;
+  color: #024b55;
+  width: 1200px;       /* MÁS ANCHO */
+  max-width: 95%;     /* Que no se salga en celular */
+  padding: 25px;
+  border-radius: 18px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+}
+
+
+
+.marco h3 {
+  margin-top: 0;
+  color: #047272;
+}
+
+/* Centrar los botones de temas */
+.botones-temas {
+  display: flex;
+  justify-content: center; /* centra horizontalmente */
+  gap: 15px;              /* separación entre botones */
+  margin-bottom: 25px;    /* un poco de espacio abajo */
+}
+
+/* Botones de temas centrados */
+.botones-temas {
+  display: flex;               /* activa flexbox para centrar */
+  justify-content: center;     /* centra horizontalmente */
+  gap: 20px;                   /* espacio entre botones */
+  margin-bottom: 30px;         /* espacio debajo de los botones */
+}
+
+/* Estilo de los botones */
+.botones-temas .boton-tema {
+  text-decoration: none;                   /* quita subrayado */
+  padding: 12px 20px;                      /* espacio interno */
+  background: linear-gradient(#66e8ec, #048b9a); /* degradado */
+  color: white;                             /* texto blanco */
+  font-size: 16px;                          /* tamaño de letra */
+  border-radius: 10px;                      /* bordes redondeados */
+  box-shadow: 2px 2px 6px rgba(0,0,0,0.3); /* sombra */
+  transition: transform 0.3s, background 0.3s; /* animación */
+}
+
+.botones-temas .boton-tema:hover {
+  transform: scale(1.05);                   /* efecto agrandar */
+  background: linear-gradient(#5af0f5, #06a893); /* cambia color */
+}
+
+  </style>
+</head>
+
+<body>
+
+  <!-- Barra superior -->
+  <div class="barra">
+    <div class="logo-titulo">
+      <img src="logo.png" alt="Logo CECYTEM">
+
+      <div>
+        <h1>CECYTEM</h1>
+        <div class="reloj-caja" id="reloj"></div>
+      </div>
+
+      <a href="index.html" class="boton-inicio">Inicio</a>
+    </div>
+
+    <div class="menu-contenedor">
+      <div class="menu-texto">
+        Algunas de las materias que manejan en tercer trimestre 
+      </div>
+      <div class="menu">
+        <a href="metodologia.html">Metodología</a>
+        <a href="lengua.html">Lengua</a>
+        <a href="ecologia.html">Ecología</a>
+        <a href="orientacion.html">Orientación</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contenido -->
+  <div class="contenido">
+   <!-- PREGUNTA 1 -->
+
+
+
+<div class="cuestionario">
+
+  <h1>Cuestionario: Consecuencias de las drogas</h1>
+  <p>Selecciona la respuesta correcta en cada pregunta.</p>
+
+  <div class="pregunta">
+    <p>1. Una consecuencia del consumo de drogas es:</p>
+    <label><input type="radio" name="p1" value="0"> Mejora la salud</label>
+    <label><input type="radio" name="p1" value="1"> Puede causar adicción</label>
+    <label><input type="radio" name="p1" value="0"> Aumenta la energía permanentemente</label>
+  </div>
+
+  <div class="pregunta">
+    <p>2. El consumo de drogas afecta principalmente:</p>
+    <label><input type="radio" name="p2" value="0"> Solo el cuerpo</label>
+    <label><input type="radio" name="p2" value="1"> El cuerpo y la mente</label>
+    <label><input type="radio" name="p2" value="0"> Solo la apariencia</label>
+  </div>
+
+  <div class="pregunta">
+    <p>3. Una consecuencia social del consumo de drogas es:</p>
+    <label><input type="radio" name="p3" value="1"> Problemas familiares</label>
+    <label><input type="radio" name="p3" value="0"> Mejor convivencia</label>
+    <label><input type="radio" name="p3" value="0"> Mayor aceptación social</label>
+  </div>
+
+  <div class="pregunta">
+    <p>4. Las drogas pueden afectar el rendimiento escolar porque:</p>
+    <label><input type="radio" name="p4" value="0"> Mejoran la memoria</label>
+    <label><input type="radio" name="p4" value="1"> Dificultan el aprendizaje</label>
+    <label><input type="radio" name="p4" value="0"> Aumentan la concentración</label>
+  </div>
+
+  <div class="pregunta">
+    <p>5. Una consecuencia física del consumo de drogas es:</p>
+    <label><input type="radio" name="p5" value="1"> Daños a la salud</label>
+    <label><input type="radio" name="p5" value="0"> Mayor fuerza permanente</label>
+    <label><input type="radio" name="p5" value="0"> Mejor condición física</label>
+  </div>
+
+  <div class="pregunta">
+    <p>6. El consumo de drogas puede provocar:</p>
+    <label><input type="radio" name="p6" value="0"> Mejor control emocional</label>
+    <label><input type="radio" name="p6" value="1"> Problemas emocionales</label>
+    <label><input type="radio" name="p6" value="0"> Más seguridad personal</label>
+  </div>
+
+  <div class="pregunta">
+    <p>7. Una consecuencia mental del consumo de drogas es:</p>
+    <label><input type="radio" name="p7" value="1"> Dificultad para concentrarse</label>
+    <label><input type="radio" name="p7" value="0"> Mayor claridad mental</label>
+    <label><input type="radio" name="p7" value="0"> Mejor memoria</label>
+  </div>
+
+  <div class="pregunta">
+    <p>8. El consumo de drogas puede afectar las relaciones porque:</p>
+    <label><input type="radio" name="p8" value="1"> Genera conflictos y desconfianza</label>
+    <label><input type="radio" name="p8" value="0"> Mejora la comunicación</label>
+    <label><input type="radio" name="p8" value="0"> Fortalece la amistad</label>
+  </div>
+
+  <div class="pregunta">
+    <p>9. Una consecuencia del consumo de drogas en la escuela es:</p>
+    <label><input type="radio" name="p9" value="0"> Mejor desempeño académico</label>
+    <label><input type="radio" name="p9" value="1"> Bajo rendimiento escolar</label>
+    <label><input type="radio" name="p9" value="0"> Mayor participación</label>
+  </div>
+
+  <div class="pregunta">
+    <p>10. El consumo de drogas puede provocar aislamiento porque:</p>
+    <label><input type="radio" name="p10" value="1"> Daña las relaciones sociales</label>
+    <label><input type="radio" name="p10" value="0"> Mejora la convivencia</label>
+    <label><input type="radio" name="p10" value="0"> Aumenta la confianza</label>
+  </div>
+
+  <div class="pregunta">
+    <p>11. Una consecuencia legal del consumo de drogas puede ser:</p>
+    <label><input type="radio" name="p11" value="0"> Reconocimiento social</label>
+    <label><input type="radio" name="p11" value="1"> Problemas con la ley</label>
+    <label><input type="radio" name="p11" value="0"> Premios académicos</label>
+  </div>
+
+  <div class="pregunta">
+    <p>12. Las drogas pueden afectar el futuro porque:</p>
+    <label><input type="radio" name="p12" value="1"> Limitan oportunidades personales</label>
+    <label><input type="radio" name="p12" value="0"> Aseguran éxito profesional</label>
+    <label><input type="radio" name="p12" value="0"> Mejoran el desempeño laboral</label>
+  </div>
+
+  <div class="pregunta">
+    <p>13. Una consecuencia emocional del consumo de drogas es:</p>
+    <label><input type="radio" name="p13" value="1"> Cambios de ánimo</label>
+    <label><input type="radio" name="p13" value="0"> Estabilidad emocional</label>
+    <label><input type="radio" name="p13" value="0"> Mayor autocontrol</label>
+  </div>
+
+  <div class="pregunta">
+    <p>14. El consumo de drogas puede afectar la toma de decisiones porque:</p>
+    <label><input type="radio" name="p14" value="1"> Reduce el juicio y la responsabilidad</label>
+    <label><input type="radio" name="p14" value="0"> Aumenta la lógica</label>
+    <label><input type="radio" name="p14" value="0"> Mejora el razonamiento</label>
+  </div>
+
+  <div class="pregunta">
+    <p>15. Una consecuencia del consumo de drogas en jóvenes es:</p>
+    <label><input type="radio" name="p15" value="0"> Mejor desarrollo personal</label>
+    <label><input type="radio" name="p15" value="1"> Riesgo para su desarrollo</label>
+    <label><input type="radio" name="p15" value="0"> Mayor madurez emocional</label>
+  </div>
+
+  <div class="pregunta">
+    <p>16. El consumo de drogas puede provocar dependencia porque:</p>
+    <label><input type="radio" name="p16" value="1"> El cuerpo y la mente se acostumbran</label>
+    <label><input type="radio" name="p16" value="0"> Fortalece la voluntad</label>
+    <label><input type="radio" name="p16" value="0"> Mejora el autocontrol</label>
+  </div>
+
+  <div class="pregunta">
+    <p>17. Una consecuencia familiar del consumo de drogas es:</p>
+    <label><input type="radio" name="p17" value="1"> Conflictos y preocupación</label>
+    <label><input type="radio" name="p17" value="0"> Mejor comunicación</label>
+    <label><input type="radio" name="p17" value="0"> Mayor unión familiar</label>
+  </div>
+
+  <div class="pregunta">
+    <p>18. El consumo de drogas puede afectar la salud mental porque:</p>
+    <label><input type="radio" name="p18" value="1"> Puede causar ansiedad y depresión</label>
+    <label><input type="radio" name="p18" value="0"> Elimina el estrés permanentemente</label>
+    <label><input type="radio" name="p18" value="0"> Aumenta la estabilidad emocional</label>
+  </div>
+
+  <div class="pregunta">
+    <p>19. Una consecuencia del consumo de drogas es:</p>
+    <label><input type="radio" name="p19" value="1"> Pérdida de control personal</label>
+    <label><input type="radio" name="p19" value="0"> Mayor disciplina</label>
+    <label><input type="radio" name="p19" value="0"> Mejor organización</label>
+  </div>
+
+  <div class="pregunta">
+    <p>20. La mejor forma de prevenir las consecuencias de las drogas es:</p>
+    <label><input type="radio" name="p20" value="1"> Informarse y tomar buenas decisiones</label>
+    <label><input type="radio" name="p20" value="0"> Probar para saber</label>
+    <label><input type="radio" name="p20" value="0"> Ignorar la información</label>
+  </div>
+
+  <button class="boton-resultado" type="button" onclick="calcularAciertos()">
+    Ver resultados
+  </button>
+
+  <h2 id="resultado"></h2>
+
+</div>
+<h2 class="titulo-seccion" id="info-drogas">Información importante de las drogas</h2>
+
+<a href="https://youtube.com/shorts/Qk_rWL9AwGA?si=nq3zS8HobDwfMj_w">Video  de las drogas</a>
+
+
+
+<!-- Botones estilo menú -->
+<div class="botones-temas">
+  <a href="#consecuencias" class="boton-tema">Consecuencias</a>
+  <a href="#causas" class="boton-tema">Causas</a>
+  <a href="#prevencion" class="boton-tema">Prevención</a>
+</div>
+
+
+<div class="marcos">
+
+  <div class="marco" id="consecuencias">
+    <h3>Consecuencias</h3>
+    <p>
+      El uso de drogas puede traer consecuencias graves en distintos aspectos de la vida. A nivel físico, puede afectar el corazón, los pulmones,
+      el hígado y el cerebro, y aumentar el riesgo de enfermedades graves. A nivel psicológico, puede causar ansiedad, depresión, paranoia, trastornos
+      del sueño y pérdida de memoria. También afecta las relaciones personales, el rendimiento escolar o laboral y, en muchos casos, puede llevar a 
+      problemas legales o incluso a la muerte por sobredosis. La adicción es una de las consecuencias más peligrosas, ya que genera dependencia física 
+      y emocional que dificulta dejar la droga.
+    </p>
+    <p>
+      El consumo de drogas no solo afecta la salud, sino que también tiene un fuerte impacto en la vida social y emocional de la persona. Quienes
+      consumen drogas pueden experimentar aislamiento, pérdida de amistades y conflictos familiares, ya que el comportamiento cambia y la confianza 
+      se ve afectada. Además, las drogas alteran la capacidad de tomar decisiones y controlar los impulsos, lo que puede generar problemas en la escuela,
+      en el trabajo o incluso situaciones de riesgo como accidentes. A largo plazo, estas sustancias pueden deteriorar la estabilidad emocional y mental,
+      aumentando la vulnerabilidad a otros problemas de salud y dificultando la integración a la sociedad de manera saludable y productiva.
+    </p>
+    <img src="consecuencia.jpg" alt="Información sobre drogas" style="width: 500px; height: 350px;">
+    <div style="text-align:right; margin-top:10px;">
+      <a href="#info-drogas" class="menu-texto" style="font-weight:bold; color:#047272; text-decoration:none;">🔝 Volver arriba</a>
+    </div>
+  </div>
+
+  <div class="marco" id="causas">
+    <h3>Causas</h3>
+    <p>
+      El consumo de drogas puede tener múltiples causas. Entre las más comunes se encuentran la curiosidad, la presión de grupo, problemas familiares, estrés,
+      ansiedad o depresión. En algunos casos, las personas buscan las drogas como una forma de escapar de problemas personales o emocionales. Además, la exposición
+      constante a medios o entornos donde el consumo de drogas es normalizado también puede aumentar la probabilidad de que alguien comience a usarlas.
+    </p>
+    <p>
+      Además de los factores emocionales y sociales, el consumo de drogas puede estar relacionado con aspectos biológicos y genéticos. Algunas personas tienen 
+      mayor predisposición a desarrollar adicciones debido a la química de su cerebro o a antecedentes familiares de consumo. El entorno cultural y económico 
+      también influye: vivir en comunidades donde las drogas son fáciles de conseguir o donde su uso se percibe como normal puede aumentar el riesgo. La falta
+      de oportunidades educativas y recreativas, así como la presencia de violencia o desigualdad social, también pueden empujar a los jóvenes a experimentar 
+      con drogas como una forma de buscar alivio, pertenencia o distracción frente a situaciones difíciles.
+    </p>
+    <img src="causas.jpg" alt="Causas de las drogas" style="width: 400px; height: 300px;">
+    <div style="text-align:right; margin-top:10px;">
+      <a href="#info-drogas" class="menu-texto" style="font-weight:bold; color:#047272; text-decoration:none;">🔝 Volver arriba</a>
+    </div>
+  </div>
+
+  <div class="marco" id="prevencion">
+    <h3>Prevención</h3>
+    <p>
+      La prevención del consumo de drogas es fundamental y se basa en la educación, la comunicación y el fortalecimiento de habilidades personales. 
+      Enseñar desde temprana edad los riesgos reales de las drogas, mantener un diálogo abierto en la familia sobre emociones y problemas, y fomentar
+      la participación en actividades recreativas y deportivas son estrategias efectivas. También es importante desarrollar la autoestima y la capacidad
+      de resistir la presión de grupo, así como buscar ayuda profesional cuando existen conflictos personales, familiares o emocionales. La prevención
+      no solo protege a la persona, sino también a su familia y comunidad, ya que reduce los riesgos de enfermedad, violencia y problemas sociales
+      asociados al consumo de drogas.
+    </p>
+    <p>
+      Prevenir el consumo de drogas también implica crear entornos seguros y de apoyo tanto en la familia como en la escuela y la comunidad. Promover 
+      hábitos de vida saludables, como la práctica regular de deportes, la participación en actividades culturales o artísticas, y el desarrollo de proyectos 
+      personales, ayuda a ocupar el tiempo de manera positiva y disminuye la posibilidad de recurrir a las drogas. La educación sobre los efectos reales de
+      las sustancias debe combinarse con estrategias para manejar el estrés, la ansiedad y los conflictos, enseñando a los jóvenes a tomar decisiones responsables.
+      Además, el acompañamiento profesional y el acceso a recursos de apoyo psicológico son esenciales para quienes enfrentan dificultades emocionales o sociales,
+      fortaleciendo la capacidad de resistir la presión externa y fomentando un crecimiento personal seguro y saludable.
+    </p>
+    <img src="prevencion.jpg" alt="Prevención de las drogas" style="width: 450px; height: 330px;">
+    <div style="text-align:right; margin-top:10px;">
+      <a href="#info-drogas" class="menu-texto" style="font-weight:bold; color:#047272; text-decoration:none;">🔝 Volver arriba</a>
+    </div>
+  </div>
+
+</div>
+
+
+</div>
+</div>
+
+
+  </div>
+
+  <!-- Script HORA + FECHA -->
+  <script>
+    function actualizarReloj() {
+      const ahora = new Date();
+
+      let horas = String(ahora.getHours()).padStart(2, '0');
+      let minutos = String(ahora.getMinutes()).padStart(2, '0');
+      let segundos = String(ahora.getSeconds()).padStart(2, '0');
+
+      let dia = String(ahora.getDate()).padStart(2, '0');
+      let mes = String(ahora.getMonth() + 1).padStart(2, '0');
+      let año = ahora.getFullYear();
+
+      document.getElementById("reloj").textContent =
+        horas + ":" + minutos + ":" + segundos + " | " +
+        dia + "/" + mes + "/" + año;
+    }
+
+    setInterval(actualizarReloj, 1000);
+    actualizarReloj();
+  </script>
+
+<script>
+function calcularAciertos() {
+  let aciertos = 0;
+  let total = 20;
+
+  for (let i = 1; i <= total; i++) {
+    let respuesta = document.querySelector('input[name="p' + i + '"]:checked');
+    if (respuesta && respuesta.value === "1") {
+      aciertos++;
+    }
+  }
+
+  document.getElementById("resultado").textContent =
+    "Obtuviste " + aciertos + " de " + total + " respuestas correctas.";
+}
+</script>
+
+</body>
+</html>

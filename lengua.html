@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Lengua</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: serif;
+            background: linear-gradient(to right, #9b8deb, #5840c4);
+        }
+
+        /* Barra superior */
+        .barra {
+            height: 120px;
+            background: linear-gradient(rgb(89, 94, 155), rgb(63, 51, 114));
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            color: white;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+
+        /* Logo y título + inicio a la izquierda */
+        .izquierda-barra {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo-titulo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-titulo img {
+            height: 80px;
+            width: auto;
+        }
+
+        .logo-titulo h1 {
+            margin: 0;
+            font-size: 36px;
+        }
+
+        /* Reloj */
+        .reloj-caja {
+            margin-top: 6px;
+            padding: 6px 14px;
+            background: linear-gradient(#5e4a96, #482f79);
+            border-radius: 10px;
+            box-shadow: 2px 2px 8px rgba(0,0,0,0.4);
+            font-size: 16px;
+            font-weight: bold;
+            color: white;
+            width: fit-content;
+        }
+
+        /* Botón Inicio */
+        .boton-inicio {
+            text-decoration: none;
+            padding: 10px 18px;
+            background: linear-gradient(#7a5aec, #5d5097);
+            color: white;
+            font-size: 16px;
+            border-radius: 8px;
+            box-shadow: 2px 2px 6px rgba(0,0,0,0.3);
+            transition: 0.3s;
+        }
+
+        .boton-inicio:hover {
+            transform: scale(1.05);
+            background: linear-gradient(#7970aa, #442696);
+        }
+
+        /* Contenedor derecho: texto + botones */
+        .derecha-barra {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 5px;
+        }
+
+        .menu-texto {
+            font-size: 25px;
+        }
+
+        .menu {
+            display: flex;
+            gap: 15px;
+        }
+
+        .menu a {
+            text-decoration: none;
+            padding: 10px 18px;
+            background: linear-gradient(#2d2461, #9673f8);
+            color: white;
+            font-size: 16px;
+            border-radius: 8px;
+            box-shadow: 2px 2px 6px rgba(0,0,0,0.3);
+            transition: 0.3s;
+        }
+
+        .menu a:hover {
+            transform: scale(1.05);
+            background: linear-gradient(#5f54c0, #302361);
+        }
+
+        /* Título principal fuera del marco */
+        .titulo-pagina {
+            text-align: center;
+            color: white;
+            font-size: 40px;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 6px rgba(0,0,0,0.5);
+        }
+
+        /* Contenido con marco */
+        .contenido {
+    padding: 40px;
+    color: rgb(0, 0, 0);
+    text-align: center;
+    border: 3px solid rgb(247, 213, 255);
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+    background: rgb(200, 185, 255); /* Color sólido negro, sin transparencia */
+    max-width: 900px;
+    margin: 0 auto 40px auto;
+}
+.marco-parciales {
+    max-width: 900px;
+    margin: 20px auto 40px auto; /* espacio arriba y centrado */
+    padding: 25px;
+    background: rgb(200, 185, 255);
+    border: 3px solid rgb(247, 213, 255);
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+    text-align: center;
+}
+.boton-parcial {
+    text-decoration: none;
+    padding: 12px 22px;
+    background: linear-gradient(#5e4a96, #7a5aec);
+    color: white;
+    font-size: 18px;
+    border-radius: 10px;
+    margin: 0 10px;
+    transition: 0.3s;
+    box-shadow: 2px 2px 8px rgba(0,0,0,0.4);
+}
+
+.boton-parcial:hover {
+    transform: scale(1.05);
+    background: linear-gradient(#442f79, #5d40c4);
+}
+
+    </style>
+</head>
+<body>
+
+    <div class="barra">
+        <!-- Izquierda: logo + título + reloj + inicio -->
+        <div class="izquierda-barra">
+            <div class="logo-titulo">
+                <img src="logo.png" alt="Logo CECYTEM">
+                <div>
+                    <h1>CECYTEM</h1>
+                    <div class="reloj-caja" id="reloj"></div>
+                </div>
+            </div>
+            <a href="index.html" class="boton-inicio">Inicio</a>
+        </div>
+
+        <!-- Derecha: texto + botones de materias -->
+        <div class="derecha-barra">
+            <div class="menu-texto">Algunas de las materias que manejan en tercer trimestre</div>
+            <div class="menu">
+                <a href="metodologia.html">Metodología</a>
+                <a href="lengua.html">Lengua</a>
+                <a href="ecologia.html">Ecología</a>
+                <a href="orientacion.html">Orientación</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Título principal fuera del marco -->
+    <h1 class="titulo-pagina">Ensayo argumentativo
+
+    </h1>
+
+    <div class="contenido">
+      <font size"7" color="black">
+     <p>El ensayo argumentativo es un texto académico y literario cuyo objetivo principal es persuadir al lector sobre una postura específica mediante
+           el uso de la razón y la lógica. Se caracteriza por presentar una tesis clara, la cual es defendida en el desarrollo a través de evidencias, datos
+           estadísticos y opiniones de expertos que respaldan el punto de vista del autor. A diferencia de otros escritos, no solo expone información, sino 
+           que construye un diálogo crítico donde se analizan diferentes perspectivas para llegar a una conclusión sólida que reafirme la validez de la idea 
+           planteada inicialmente..</p></font>
+            <img src="argu.jpg" alt="Imagen final" style="width: 300px; height: auto; border-radius: 10px; box-shadow: 2px 2px 8px rgba(0,0,0,0.3); margin-top: 10px;">
+    </div>
+
+<!-- Título -->
+<h1 style="color: white; text-align: center;">Elige un parcial</h1>
+<div style="text-align: center; margin-bottom: 40px;">
+    <a href="#parcial1" class="boton-parcial">Parcial 1</a>
+    <a href="#parcial2" class="boton-parcial">Parcial 2</a>
+    <a href="#parcial3" class="boton-parcial">Parcial 3</a>
+</div>
+
+<!-- Marco debajo del título -->
+<!-- Marco debajo del título -->
+<!-- Marco debajo del título -->
+<!-- Marco debajo del título -->
+<!-- Marco debajo del título -->
+
+    <!-- Aquí van todas las secciones de Parcial 1 -->
+</div>
+<div id="parcial1" style="
+    width: 80%;
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 20px;
+    min-height: 300px;
+    border: 3px solid white;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+">
+
+    <!-- Título grande del parcial -->
+    <h1 style="color: white; text-align: center; font-size: 48px; margin-bottom: 30px;">Parcial 1</h1>
+
+    <!-- Contenedor con imagen y contenido alineados (Bullying) -->
+    <div style="
+        display: flex;
+        gap: 20px;
+        align-items: center; 
+        text-align: left;
+        margin-bottom: 30px; /* espacio debajo del bullying */
+    ">
+        <!-- Imagen a la izquierda -->
+        <img src="bull 1.jpg" alt="Imagen descriptiva" style="width: 200px; height: auto; border-radius: 10px;">
+
+        <!-- Contenido a la derecha -->
+        <div>
+            <h2 style="color: rgb(255, 255, 255); margin: 0 0 10px 0;">Bullying</h2>
+            <p style="color: rgb(255, 255, 255); font-size: 18px; margin: 0;">
+           El bullying, o acoso escolar, es una problemática crítica entre los adolescentes que involucra típicamente a un agresor y a una víctima, aunque en ocasiones también participan observadores que, sin intervenir directamente, contribuyen a mantener la situación. El agresor suele reproducir conductas violentas o de dominación que ha experimentado en su entorno familiar o social, manifestándose a través de intimidaciones, humillaciones o exclusión, mientras que la víctima enfrenta un acoso constante que puede ser físico, verbal o digital, como golpes, insultos, burlas, difusión de rumores o ciberacoso. Las consecuencias son profundas y afectan a ambas partes: la víctima puede sufrir daños psicológicos graves, incluyendo ansiedad, depresión, baja autoestima y dificultades para relacionarse socialmente, afectando incluso su rendimiento académico y bienestar emocional, mientras que el agresor arriesga sanciones escolares, procesos legales e incluso reclusión en centros juveniles en casos de violencia grave o reiterada.
+            </p>
+        </div>
+    </div>
+
+    <!-- Segunda sección dentro del mismo marco -->
+    <div style="
+        display: flex;
+        gap: 20px;
+        align-items: center; 
+        text-align: left;
+    ">
+        <!-- Imagen a la izquierda -->
+        <img src="estupida1.jpg" alt="Imagen descriptiva" style="width: 200px; height: auto; border-radius: 10px;">
+
+        <!-- Contenido a la derecha -->
+        <div>
+            <h2 style="color: rgb(255, 255, 255); margin: 0 0 10px 0;">Estupida</h2>
+            <p style="color: rgb(255, 255, 255); font-size: 18px; margin: 0;">
+           El uso de la palabra 'estúpida' en el lenguaje cotidiano trasciende la simple definición de la Real Academia Española, convirtiéndose en una herramienta de control emocional que refleja el estado de ánimo de quien la pronuncia. Al emplearla como un insulto directo o una etiqueta de baja capacidad intelectual, el emisor busca validar su propia postura frente a un error ajeno, lo que a menudo genera una barrera en la comunicación y refuerza estereotipos negativos. Sin embargo, la complejidad de este término radica en su ambigüedad; cuando se utiliza bajo la confianza de una amistad o como un reclamo personal ante una falla propia, su carga ofensiva puede transformarse, lo que demuestra que el lenguaje no es estático y que la responsabilidad de su uso recae enteramente en la capacidad del individuo para medir las consecuencias de sus palabras en distintos entornos sociales."
+            </p>
+        </div>
+    </div>
+<br>
+<br>
+
+     <div style="
+        display: flex;
+        gap: 20px;
+        align-items: center; 
+        text-align: left;
+    ">
+    
+        <!-- Imagen a la izquierda -->
+        <img src="muerte1.jpg" alt="Imagen descriptiva" style="width: 200px; height: auto; border-radius: 10px;">
+
+        <!-- Contenido a la derecha -->
+        <div>
+            <h2 style="color: rgb(255, 255, 255); margin: 0 0 10px 0;">La muerte</h2>
+            <p style="color: rgb(255, 255, 255); font-size: 18px; margin: 0;">
+           La reflexión sobre la muerte planteada en este trabajo desafía la visión tradicional del fin de la existencia, posicionando a la reencarnación no solo como una posibilidad metafísica, sino como un consuelo emocional frente a lo desconocido. Al integrar el pensamiento de filósofos como Platón y Sócrates, se argumenta que el alma posee una naturaleza inmortal y que su separación del cuerpo físico debe entenderse como una liberación que permite nuevos reencuentros. Esta perspectiva transforma el concepto de mortalidad; en lugar de ser un evento final y asegurado desde el nacimiento, la muerte se convierte en un puente hacia la continuidad del ser, donde el alma preserva la identidad individual a través de diferentes ciclos de vida."
+            </p>
+            <div style="text-align: center; margin-top: 20px;">
+    <a href="#top" class="boton-inicio">Regresar al inicio</a>
+</div>
+
+        </div>
+    </div>
+
+</div>
+
+
+<!-- Nuevo marco debajo del anterior -->
+
+    <!-- Aquí van todas las secciones de Parcial 2 -->
+</div>
+<div id="parcial2" style="
+    width: 80%;
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 20px;
+    min-height: 300px;
+    border: 3px solid white;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+">
+
+    <!-- Título del nuevo marco -->
+    <h1 style="color: white; text-align: center; font-size: 42px; margin-bottom: 30px;">Parcial 2</h1>
+
+    <!-- Primera sección dentro del nuevo marco -->
+    <div style="
+        display: flex;
+        gap: 20px;
+        align-items: center;
+        text-align: left;
+        margin-bottom: 30px;
+    ">
+        <img src="tatuaje2.jpg" alt="Imagen descriptiva" style="width: 200px; height: auto; border-radius: 10px;">
+        <div>
+            <h2 style="color: white; margin: 0 0 10px 0;">Tatuajes</h2>
+            <p style="color: white; font-size: 18px; margin: 0;">
+               El arte del tatuaje representa una de las formas de comunicación no verbal más profundas, donde el cuerpo se convierte en un lienzo para manifestar la identidad individual frente a la sociedad. A pesar de que históricamente han existido prejuicios, la evolución de esta práctica demuestra que el valor estético y el significado personal superan las barreras del dolor físico y la crítica social. La clave para que esta expresión de libertad sea exitosa radica en la profesionalización del oficio; elegir a un experto que domine tanto la técnica artística como los protocolos de higiene es fundamental para que el tatuaje cumpla su propósito de ser un reflejo permanente y seguro de quiénes somos. Al final, la persistencia de las personas por seguir tatuándose confirma que la satisfacción de portar una obra con significado trasciende cualquier incomodidad momentánea durante el proceso."
+            </p>
+        </div>
+    </div>
+
+    <!-- Segunda sección dentro del nuevo marco -->
+    <div style="
+        display: flex;
+        gap: 20px;
+        align-items: center;
+        text-align: left;
+    ">
+        <img src="transtornos2.jpg" alt="Imagen descriptiva" style="width: 200px; height: auto; border-radius: 10px;">
+        <div>
+            <h2 style="color: white; margin: 0 0 10px 0;">Transtornos(Jhon el ezquizofrenico)</h2>
+            <p style="color: white; font-size: 18px; margin: 0;">
+              El análisis de los trastornos mentales presentado en este trabajo subraya la urgente necesidad de empatía social, describiendo estas condiciones no solo como diagnósticos médicos, sino como batallas internas que a menudo son incomprendidas por el entorno. Al tomar como referencia expresiones culturales como la música de Calle 13 y casos reales de aislamiento, se evidencia que la esquizofrenia altera la percepción de la realidad, creando un abismo entre el individuo y la sociedad. Esta desconexión se agrava cuando el estigma social se convierte en una barrera, transformando un padecimiento de salud en una experiencia de soledad profunda. Por lo tanto, comprender que un trastorno afecta integralmente el cuerpo y las emociones es el primer paso para reemplazar el juicio por el apoyo, permitiendo que ese 'grito silencioso' sea finalmente escuchado y atendido de manera digna."
+            </p>
+        </div>
+    </div>
+
+<br>
+<br>
+     <div style="
+        display: flex;
+        gap: 20px;
+        align-items: center;
+        text-align: left;
+        margin-bottom: 30px;
+    ">
+        <img src="amor2.jpg" alt="Imagen descriptiva" style="width: 200px; height: auto; border-radius: 10px;">
+        <div>
+            <h2 style="color: white; margin: 0 0 10px 0;">Amor(00:00)</h2>
+            <p style="color: white; font-size: 18px; margin: 0;">
+              El análisis del amor presentado en este ensayo explora la compleja balanza entre la plenitud emocional y la fragilidad humana, sugiriendo que amar es, fundamentalmente, un acto de valentía al aceptar la propia vulnerabilidad. Al integrar referencias culturales como la obra de Siddhartha, se evidencia que el amor verdadero no es un estado de felicidad estática, sino un proceso dinámico que convive con el miedo a la ausencia y la necesidad de aprender a soltar cuando es necesario. Esta dualidad se vuelve crítica cuando el sentimiento se transforma en una fuerza que nubla el juicio; como se observa en los casos donde el afecto 'cega' a los individuos, el amor puede pasar de ser un refugio a una prisión emocional. Por ello, la clave de una experiencia amorosa saludable radica en el equilibrio entre la entrega total y el autorrespeto, entendiendo que el perdón y la sinceridad deben comenzar por uno mismo para no permitir que el vínculo se torne destructivo."
+            </p>
+            <div style="text-align: center; margin-top: 20px;">
+    <a href="#top" class="boton-inicio">Regresar al inicio</a>
+</div>
+
+        </div>
+    </div>
+</div>
+
+
+
+<div id="parcial3" style="
+    width: 80%;
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 20px;
+    min-height: 300px;
+    border: 3px solid white;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+">
+
+
+    <!-- Título del nuevo marco -->
+    <h1 style="color: white; text-align: center; font-size: 42px; margin-bottom: 30px;">Parcial 3</h1>
+
+    <!-- Primera sección dentro del nuevo marco -->
+    <div style="
+        display: flex;
+        gap: 20px;
+        align-items: center;
+        text-align: left;
+        margin-bottom: 30px;
+    ">
+        <img src="elbeso3.jpg" alt="Imagen descriptiva" style="width: 200px; height: auto; border-radius: 10px;">
+        <div>
+            <h2 style="color: white; margin: 0 0 10px 0;">Simbolismo en el amor(El beso)</h2>
+            <p style="color: white; font-size: 18px; margin: 0;">
+             El análisis del simbolismo en la obra 'El Beso' revela cómo el arte puede materializar conceptos abstractos como la intimidad y la esperanza a través de elementos visuales estratégicos. Al utilizar el color amarillo como una metáfora del oro, la obra no solo destaca la belleza estética, sino que eleva el amor a una categoría de valor incalculable y único, diferenciándolo de cualquier otro sentimiento cotidiano. Esta interpretación se fortalece al observar la composición física de las figuras; la ausencia de distancia entre los cuerpos simboliza una entrega total y una confianza absoluta, donde el abrazo deja de ser un simple gesto físico para convertirse en una expresión de pureza y crecimiento compartido. Así, la obra funciona como un espejo de la percepción humana, donde el espectador puede encontrar en los detalles técnicos una representación profunda del vínculo emocional que une a dos personas.
+            </p>
+        </div>
+    </div>
+
+<div style="
+        display: flex;
+        gap: 20px;
+        align-items: center;
+        text-align: left;
+        margin-bottom: 30px;
+    ">
+        <img src="alma3.jpg" alt="Imagen descriptiva" style="width: 200px; height: auto; border-radius: 10px;">
+        <div>
+            <h2 style="color: white; margin: 0 0 10px 0;">Inocencia(Alma)</h2>
+            <p style="color: white; font-size: 18px; margin: 0;">
+          La exploración de la inocencia en este ensayo la posiciona como un valor fundamental de la infancia que se define por la transparencia emocional y la ausencia de malicia. Al analizar el cortometraje Alma, se pone de manifiesto una dualidad fascinante: la curiosidad, aunque es el motor del aprendizaje y el descubrimiento genuino, también puede convertirse en una vulnerabilidad cuando no existen malicia ni sospecha del entorno. Esta etapa de la vida se caracteriza por una búsqueda desinteresada de respuestas, donde el niño no busca un beneficio oculto, sino la pura satisfacción de comprender el mundo que lo rodea. Por lo tanto, preservar la esencia de esa 'mente no corrompida' es vital para entender que la ingenuidad infantil no es una falta de inteligencia, sino la forma más honesta y valiente de interactuar con la realidad antes de que las experiencias adultas transformen nuestra percepción.
+            </p>
+        </div>
+    </div>
+
+
+<br>
+    <div style="
+        display: flex;
+        gap: 20px;
+        align-items: center;
+        text-align: left;
+        margin-bottom: 30px;
+    ">
+        <img src="disco.jpg" alt="Imagen descriptiva" style="width: 200px; height: auto; border-radius: 10px;">
+        <div>
+            <h2 style="color: white; margin: 0 0 10px 0;">Disciplina(El discobolo)</h2>
+            <p style="color: white; font-size: 18px; margin: 0;">
+       La disciplina es el ejercicio consciente del autocontrol mediante reglas y hábitos que permiten a las personas, como los deportistas, estudiantes o artistas, alcanzar metas concretas y superar desafíos. Esta virtud no solo se refleja en la vida cotidiana, sino también en el arte y la cultura; por ejemplo, en la escultura clásica “El Discóbolo”, el equilibrio físico del lanzador simboliza la armonía entre la fuerza, la concentración y la estabilidad mental necesarias para lograr un objetivo, demostrando cómo la disciplina combina cuerpo y mente. Asimismo, la disciplina implica constancia, responsabilidad y organización en las acciones diarias, factores que fortalecen la capacidad de concentración y fomentan la perseverancia ante obstáculos. En última instancia, se trata de una herramienta indispensable para el éxito personal y profesional, ya que permite transformar la intención en resultados concretos, unir la determinación mental con la ejecución de acciones consistentes y construir hábitos que promuevan el crecimiento, la eficiencia y el desarrollo integral de cada individuo.
+            </p>
+        </div>
+    </div>
+
+<div style="text-align: center; margin-top: 20px;">
+    <a href="#top" class="boton-inicio">Regresar al inicio</a>
+</div>
+
+
+
+
+
+
+
+
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+    <script>
+        function actualizarReloj() {
+            const ahora = new Date();
+
+            let horas = String(ahora.getHours()).padStart(2, '0');
+            let minutos = String(ahora.getMinutes()).padStart(2, '0');
+            let segundos = String(ahora.getSeconds()).padStart(2, '0');
+
+            let dia = String(ahora.getDate()).padStart(2, '0');
+            let mes = String(ahora.getMonth() + 1).padStart(2, '0');
+            let año = ahora.getFullYear();
+
+            document.getElementById("reloj").textContent =
+                horas + ":" + minutos + ":" + segundos + " | " +
+                dia + "/" + mes + "/" + año;
+        }
+
+        setInterval(actualizarReloj, 1000);
+        actualizarReloj();
+    </script>
+
+</body>
+</html>
